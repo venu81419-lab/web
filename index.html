@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aetherium Studio - A futuristic web development & design agency creating unique, animated, and high-performance digital dimensions for forward-thinking brands.">
+    <title>AETHERIUM | Futuristic Web Sculpting Studio</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <!-- Aether Trailing Custom Cursor -->
+    <div id="aether-cursor" class="aether-cursor"></div>
+    <div id="aether-cursor-dot" class="aether-cursor-dot"></div>
+
+    <!-- Cosmic Background Canvas -->
+    <canvas id="nebula-canvas"></canvas>
+
+    <!-- Navigation Header -->
+    <header class="aether-header">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" data-hover-label="HOME">
+                <span class="logo-symbol">&lt;A&gt;</span>
+                <span class="logo-text">AETHERIUM</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#services" class="nav-link" data-hover-label="DIMENSION">Dimension</a>
+                <a href="#portal" class="nav-link" data-hover-label="PORTAL">Portal</a>
+                <a href="#blueprint" class="nav-link" data-hover-label="BLUEPRINT">Blueprint</a>
+                <a href="#telemetry" class="nav-link" data-hover-label="TELEMETRY">Telemetry</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="#contact" class="cta-button" data-hover-label="TRANSMIT">
+                    <span>Send Signal</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
+            </div>
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-toggle" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer">
+        <nav class="mobile-nav-links">
+            <a href="#services" class="mobile-link">Dimension</a>
+            <a href="#portal" class="mobile-link">Portal</a>
+            <a href="#blueprint" class="mobile-link">Blueprint</a>
+            <a href="#telemetry" class="mobile-link">Telemetry</a>
+            <a href="#contact" class="mobile-cta-btn">Send Signal</a>
+        </nav>
+    </div>
+
+    <!-- Main Content Grid -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="glow-orb orb-1"></div>
+            <div class="glow-orb orb-2"></div>
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge reveal-item">
+                        <span class="badge-pulse"></span>
+                        <span>The Next Dimension of Web Architecture</span>
+                    </div>
+                    <h1 class="hero-title reveal-item">
+                        We Sculpt <br>
+                        <span class="gradient-text">Digital Dimensions</span>
+                    </h1>
+                    <p class="hero-subtitle reveal-item">
+                        A creative engineering studio crafting highly interactive, fully animated, and premium web ecosystems that separate your business from the ordinary web matrix.
+                    </p>
+                    <div class="hero-buttons reveal-item">
+                        <a href="#portal" class="btn-primary custom-cursor-hover" data-cursor-text="PORTAL">
+                            <span>Explore Our Portal</span>
+                            <div class="btn-glow"></div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero-visual reveal-item">
+                    <!-- Interactive Futuristic Code Hologram Frame -->
+                    <div class="hologram-frame custom-cursor-hover" data-cursor-text="ROTATE">
+                        <div class="hologram-glow"></div>
+                        <div class="hologram-header">
+                            <div class="window-dot red"></div>
+                            <div class="window-dot yellow"></div>
+                            <div class="window-dot green"></div>
+                            <span class="window-title">aetherium_core.js</span>
+                        </div>
+                        <div class="hologram-content">
+                            <pre><code><span class="c-keyword">const</span> <span class="c-var">aetherium</span> = <span class="c-keyword">new</span> <span class="c-class">Studio</span>({
+  creativeLimits: <span class="c-number">Infinity</span>,
+  fluidPhysics: <span class="c-bool">true</span>,
+  aestheticStandard: <span class="c-str">"Ultra-Premium"</span>
+});
+
+<span class="c-var">aetherium</span>.<span class="c-fn">sculpt</span>({
+  experience: <span class="c-str">"Immersive Storytelling"</span>,
+  animations: <span class="c-str">"60FPS Fluid"</span>,
+  impact: <span class="c-str">"Mind-Bending"</span>
+});
+
+<span class="c-keyword">export default</span> <span class="c-var">aetherium</span>;</code></pre>
+                        </div>
+                        <div class="hologram-footer">
+                            <span class="hologram-status">SYSTEM READY</span>
+                            <span class="hologram-coordinates">37.7749° N, 122.4194° W</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="scroll-indicator">
+                <span class="mouse-icon">
+                    <span class="wheel"></span>
+                </span>
+                <span class="scroll-text">Descend Into Dimension</span>
+            </div>
+        </section>
+
+        <!-- Services Section (Our Dimension) -->
+        <section id="services" class="services-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">01 / DIMENSION</span>
+                    <h2 class="section-title">Our Creative Disciplines</h2>
+                    <p class="section-subtitle">We deploy sophisticated design formulas and custom engineering to forge legendary web experiences.</p>
+                </div>
+
+                <div class="services-layout">
+                    <div class="services-grid">
+                        <div class="service-card custom-cursor-hover" data-cursor-text="MOTION" data-service="motion">
+                            <div class="card-glow"></div>
+                            <div class="service-icon">
+                                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                            </div>
+                            <h3 class="service-title">Immersive Motion</h3>
+                            <p class="service-description">Fluid 3D-like rotations, custom canvas particle worlds, and scroll-storytelling that dynamically respond to human touch.</p>
+                            <span class="service-metric">100% Tailored Physics</span>
+                        </div>
+
+                        <div class="service-card custom-cursor-hover" data-cursor-text="FRONTEND" data-service="frontend">
+                            <div class="card-glow"></div>
+                            <div class="service-icon">
+                                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                            </div>
+                            <h3 class="service-title">Intelligent Frontend</h3>
+                            <p class="service-description">Lightning-fast architectures packed with beautiful glassmorphism, tailored styling formulas, and high SEO visibility.</p>
+                            <span class="service-metric">Sub-50ms Interaction Time</span>
+                        </div>
+
+                        <div class="service-card custom-cursor-hover" data-cursor-text="BRANDING" data-service="branding">
+                            <div class="card-glow"></div>
+                            <div class="service-icon">
+                                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
+                            </div>
+                            <h3 class="service-title">Digital Alchemy</h3>
+                            <p class="service-description">Translating brand ideas into breathtaking visual narratives, interactive asset libraries, and high-converting modern layouts.</p>
+                            <span class="service-metric">Premium Craftsmanship</span>
+                        </div>
+                    </div>
+
+                    <!-- Cyber Code Display Monitor -->
+                    <div class="code-monitor">
+                        <div class="monitor-header">
+                            <span class="monitor-dots"></span>
+                            <span class="monitor-tag">DYNAMICS_REACTOR.log</span>
+                        </div>
+                        <div class="monitor-screen">
+                            <pre><code id="live-typing-code">// Hover over an art discipline card to ignite code engine logic...</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section (The Portal) -->
+        <section id="portal" class="portal-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">02 / PORTAL</span>
+                    <h2 class="section-title">Architectural Showcases</h2>
+                    <p class="section-subtitle">Behold some of the digital domains we have sculpted in our development grid.</p>
+                    
+                    <!-- Filters -->
+                    <div class="portfolio-filters">
+                        <button class="filter-btn active custom-cursor-hover" data-filter="all" data-cursor-text="SHOW ALL">All Scapes</button>
+                        <button class="filter-btn custom-cursor-hover" data-filter="web" data-cursor-text="WEBSITES">Creative Web</button>
+                        <button class="filter-btn custom-cursor-hover" data-filter="motion" data-cursor-text="3D WORK">3D / Motion</button>
+                        <button class="filter-btn custom-cursor-hover" data-filter="experimental" data-cursor-text="REPLs">Experimental</button>
+                    </div>
+                </div>
+
+                <div class="portfolio-grid">
+                    <!-- Project 1 -->
+                    <div class="portfolio-card custom-cursor-hover" data-category="web" data-cursor-text="LAUNCH">
+                        <div class="project-media">
+                            <div class="project-overlay"></div>
+                            <div class="mockup-frame">
+                                <div class="mockup-dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                                <div class="mockup-screen screen-1">
+                                    <!-- A simulated scrolling page within card -->
+                                    <div class="simulated-content">
+                                        <div class="sim-hero">NEXUS DEFI</div>
+                                        <div class="sim-grid">
+                                            <div class="sim-box">APY: 18.4%</div>
+                                            <div class="sim-box">LIQ: $12.4M</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Nexus DeFi</h3>
+                            <span class="project-tags">WEB APPLICATION · GLASSMORPHISM</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="portfolio-card custom-cursor-hover" data-category="motion" data-cursor-text="ENTER">
+                        <div class="project-media">
+                            <div class="project-overlay"></div>
+                            <div class="mockup-frame">
+                                <div class="mockup-dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                                <div class="mockup-screen screen-2">
+                                    <div class="simulated-content">
+                                        <div class="sim-hero scroll-rotate">CHRONOS</div>
+                                        <div class="watch-visual"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Chronos Watch Atelier</h3>
+                            <span class="project-tags">3D INTERACTION · BRANDING</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="portfolio-card custom-cursor-hover" data-category="experimental" data-cursor-text="EXECUTE">
+                        <div class="project-media">
+                            <div class="project-overlay"></div>
+                            <div class="mockup-frame">
+                                <div class="mockup-dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                                <div class="mockup-screen screen-3">
+                                    <div class="simulated-content">
+                                        <div class="particle-cluster"></div>
+                                        <div class="sim-hero font-mono">AURA.sh</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">AURA Interactive Shell</h3>
+                            <span class="project-tags">EXPERIMENTAL · REPL ENGINE</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Blueprint Section (Process Timeline) -->
+        <section id="blueprint" class="blueprint-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">03 / BLUEPRINT</span>
+                    <h2 class="section-title">The Sculpting Pipeline</h2>
+                    <p class="section-subtitle">How we convert visual ideas into flawless interactive digital architecture.</p>
+                </div>
+
+                <div class="blueprint-layout">
+                    <!-- Vector Morphing Canvas Graphic -->
+                    <div class="blueprint-graphic">
+                        <div class="blueprint-svg-wrapper">
+                            <svg viewBox="0 0 400 400" class="morphing-svg">
+                                <defs>
+                                    <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#6366f1"></stop>
+                                        <stop offset="50%" stop-color="#d946ef"></stop>
+                                        <stop offset="100%" stop-color="#06b6d4"></stop>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Interactive dynamic path that shifts according to step -->
+                                <path id="morphing-path" d="M200,40 C280,40 360,120 360,200 C360,280 280,360 200,360 C120,360 40,280 40,200 C40,120 120,40 200,40 Z" fill="none" stroke="url(#neonGrad)" stroke-width="3" stroke-dasharray="5 5"></path>
+                                <circle cx="200" cy="200" r="120" stroke="rgba(99, 102, 241, 0.15)" stroke-width="1" fill="none"></circle>
+                                <circle id="satellite-node" cx="200" cy="40" r="10" fill="#06b6d4" filter="drop-shadow(0 0 8px #06b6d4)"></circle>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Steps Content -->
+                    <div class="blueprint-timeline">
+                        <div class="timeline-step active custom-cursor-hover" data-step="1" data-cursor-text="STEP 01">
+                            <div class="step-num">01</div>
+                            <div class="step-details">
+                                <h3 class="step-title">Quantum Blueprint</h3>
+                                <p class="step-description">We extract your business essence and sculpt structural wireframes with a heavy focus on user journey flow and digital psychology.</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step custom-cursor-hover" data-step="2" data-cursor-text="STEP 02">
+                            <div class="step-num">02</div>
+                            <div class="step-details">
+                                <h3 class="step-title">Atmospheric Sculpting</h3>
+                                <p class="step-description">We establish the core styling system, tailoring harmonious premium colors, typography headers, and unique micro-interaction protocols.</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step custom-cursor-hover" data-step="3" data-cursor-text="STEP 03">
+                            <div class="step-num">03</div>
+                            <div class="step-details">
+                                <h3 class="step-title">Neural Coding</h3>
+                                <p class="step-description">We transform custom visuals into highly optimized HTML5 canvas structures, smooth parallax scripts, and complex custom physics variables.</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step custom-cursor-hover" data-step="4" data-cursor-text="STEP 04">
+                            <div class="step-num">04</div>
+                            <div class="step-details">
+                                <h3 class="step-title">System Ignition</h3>
+                                <p class="step-description">Extensive performance stress tests, accessibility optimization, precise search engine indexing injection, and full main-net deployment.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats & Telemetry Section -->
+        <section id="telemetry" class="telemetry-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">04 / TELEMETRY</span>
+                    <h2 class="section-title">Core Performance Metrics</h2>
+                    <p class="section-subtitle">Real numbers defining the impact of custom animated layouts.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card custom-cursor-hover" data-cursor-text="ANALYSIS">
+                        <div class="stat-num" data-target="99">0</div>
+                        <div class="stat-plus">%</div>
+                        <div class="stat-label">Google Lighthouse Core Performance Score</div>
+                    </div>
+
+                    <div class="stat-card custom-cursor-hover" data-cursor-text="ENGAGEMENT">
+                        <div class="stat-num" data-target="2.8">0</div>
+                        <div class="stat-plus">x</div>
+                        <div class="stat-label">Increase in Average Session Duration</div>
+                    </div>
+
+                    <div class="stat-card custom-cursor-hover" data-cursor-text="LOAD TIME">
+                        <div class="stat-num" data-target="0.4">0</div>
+                        <div class="stat-plus">s</div>
+                        <div class="stat-label">Average Interactive Render Latency</div>
+                    </div>
+                </div>
+                
+                <!-- Floating Orbiting Client Review Sphere -->
+                <div class="testimonial-dome">
+                    <div class="dome-glow"></div>
+                    <div class="testimonial-slide active">
+                        <p class="client-quote">"Aetherium completely reconstructed our web presence. The sandbox feature alone allowed our partners to see our flexibility before we ever built the system. Truly breathtaking craftsmanship!"</p>
+                        <div class="client-meta">
+                            <div class="client-avatar">E</div>
+                            <div>
+                                <h4 class="client-name">Evelyn Vance</h4>
+                                <span class="client-role">Founder, Nexus Defi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="contact-layout">
+                    
+                    <div class="contact-info">
+                        <span class="section-tag">05 / TELEPATHY</span>
+                        <h2 class="section-title">Establish <br>Web Link</h2>
+                        <p class="contact-description">Ready to sculpt your next digital dimension? Send us a connection signal and we will configure your custom virtual blueprint.</p>
+                        
+                        <div class="contact-methods">
+                            <div class="method-card">
+                                <span class="method-title">COORDINATE</span>
+                                <span class="method-val">transmissions@aetherium.io</span>
+                            </div>
+                            <div class="method-card">
+                                <span class="method-title">TELEPHONE WAVE</span>
+                                <span class="method-val">+1 (888) 505-AETH</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Holographic Terminal Form -->
+                    <div class="contact-form-wrapper">
+                        <div class="form-header">
+                            <span class="terminal-indicator"></span>
+                            <span>TRANSMISSION_CONDUIT</span>
+                        </div>
+                        
+                        <form id="connection-form" class="connection-form">
+                            <div class="input-group">
+                                <input type="text" id="user-name" required placeholder=" " class="form-input">
+                                <label for="user-name" class="form-label">IDENTITY / NAME</label>
+                                <span class="input-border"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <input type="email" id="user-email" required placeholder=" " class="form-input">
+                                <label for="user-email" class="form-label">SIGNAL FREQUENCY (EMAIL)</label>
+                                <span class="input-border"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <select id="user-objective" class="form-input custom-select">
+                                    <option value="" disabled selected hidden></option>
+                                    <option value="motion-web">3D / High-Motion Website</option>
+                                    <option value="defi-web">DeFi or FinTech Platform</option>
+                                    <option value="experimental">Experimental Concept / Visual Art</option>
+                                    <option value="brand">Digital Identity Architecture</option>
+                                </select>
+                                <label for="user-objective" class="form-label">MISSION OBJECTIVE</label>
+                                <span class="input-border"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <textarea id="user-details" rows="4" required placeholder=" " class="form-input"></textarea>
+                                <label for="user-details" class="form-label">MISSION PARAMETERS & CONTEXT</label>
+                                <span class="input-border"></span>
+                            </div>
+
+                            <button type="submit" class="submit-btn custom-cursor-hover" data-cursor-text="FIRE SIGNAL" id="submit-signal-btn">
+                                <span>Ignite Connection</span>
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="spark-icon"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            </button>
+                        </form>
+                        
+                        <!-- Hidden Success Hologram -->
+                        <div id="form-success" class="form-success-hologram">
+                            <div class="success-radial"></div>
+                            <svg viewBox="0 0 24 24" width="64" height="64" stroke="#06b6d4" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="success-icon"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            <h3 class="success-title">Transmission Cast!</h3>
+                            <p class="success-desc">We have intercepts on your frequency. Our lead dimensional sculptor will contact you within 0.05 solar days.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="aether-footer">
+        <div class="container footer-content">
+            <div class="footer-left">
+                <a href="#" class="nav-logo">
+                    <span class="logo-symbol">&lt;A&gt;</span>
+                    <span class="logo-text">AETHERIUM</span>
+                </a>
+                <p class="footer-desc">Sculpting high-performance animated spaces that do not conform to standard layout codes.</p>
+            </div>
+            <div class="footer-right">
+                <div class="footer-links-group">
+                    <h5 class="group-title">DIMENSIONS</h5>
+                    <a href="#services" class="footer-link-item">Disciplines</a>
+                    <a href="#portal" class="footer-link-item">The Portal</a>
+                    <a href="#blueprint" class="footer-link-item">Pipeline</a>
+                </div>
+                <div class="footer-links-group">
+                    <h5 class="group-title">CREDENTIALS</h5>
+                    <a href="#telemetry" class="footer-link-item">Telemetry</a>
+                    <a href="#contact" class="footer-link-item">Signal Form</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <span>&copy; 2026 Aetherium Studio. All systems operational.</span>
+                <span class="matrix-status">GRID_STATUS: STABLE</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Premium Script Interactions -->
+    <script src="./script.js"></script>
+</body>
+</html>
