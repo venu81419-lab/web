@@ -1,803 +1,2691 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vivah - Aarav & Ishika's Royal Indian Wedding Celebration</title>
-  <meta name="description" content="Join us in celebrating the sacred union of Aarav and Ishika. Explore schedule, dress code, RSVP and leave your digital blessings.">
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Aetherium Studio - A futuristic web development & design agency creating unique, animated, and high-performance digital dimensions for forward-thinking brands.">
+    <title>AETHERIUM | Futuristic Web Sculpting Studio</title>
+    <!-- Premium Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Consolidated Premium Styling System -->
+    <style>
+/* ==========================================================================
+   AETHERIUM STUDIO - STYLE ARCHITECTURE
+   ========================================================================== */
+
+/* Modern Reset & Base Rules */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    /* Color Tokens (Tailored Premium Palettes) */
+    --bg-obsidian: #030307;
+    --bg-darker: #010103;
+    
+    --color-primary: #6366f1;       /* Indigo Glow */
+    --color-cyan: #06b6d4;          /* Cyan Telemetry */
+    --color-violet: #d946ef;        /* Violet Shift */
+    --color-emerald: #10b981;       /* Emerald Luxury */
+    --color-gold: #f59e0b;          /* Luxury Accent */
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    
+    /* Neon Glow Filters */
+    --glow-indigo: 0 0 15px rgba(99, 102, 241, 0.4);
+    --glow-cyan: 0 0 15px rgba(6, 182, 212, 0.4);
+    --glow-violet: 0 0 15px rgba(217, 70, 239, 0.4);
+    
+    /* Font Architecture */
+    --font-heading: 'Outfit', sans-serif;
+    --font-body: 'Space Grotesk', sans-serif;
+    
+    /* Layout Variables */
+    --header-height: 80px;
+    --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    --transition-quick: all 0.2s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+}
+
+body {
+    overflow-x: hidden;
+    position: relative;
+    line-height: 1.6;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-darker);
+}
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, var(--color-primary), var(--color-cyan));
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, var(--color-violet), var(--color-cyan));
+}
+
+/* ==========================================================================
+   INTERACTIVE CANVAS & GLOBAL BG
+   ========================================================================== */
+#nebula-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -100;
+    pointer-events: none;
+    background-color: var(--bg-obsidian);
+}
+
+/* Glowing Ambient Background Orbs */
+.glow-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    z-index: -90;
+    opacity: 0.15;
+    pointer-events: none;
+    mix-blend-mode: screen;
+}
+.orb-1 {
+    top: 15%;
+    right: 10%;
+    width: 450px;
+    height: 450px;
+    background: radial-gradient(circle, var(--color-primary) 0%, transparent 70%);
+    animation: floatOrb1 25s infinite alternate ease-in-out;
+}
+.orb-2 {
+    bottom: 20%;
+    left: 5%;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, var(--color-cyan) 0%, transparent 70%);
+    animation: floatOrb2 30s infinite alternate ease-in-out;
+}
+
+@keyframes floatOrb1 {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(-100px, 80px) scale(1.15); }
+}
+@keyframes floatOrb2 {
+    0% { transform: translate(0, 0) scale(1.1); }
+    100% { transform: translate(120px, -90px) scale(0.9); }
+}
+
+/* ==========================================================================
+   AETHER trailing CUSTOM CURSOR
+   ========================================================================== */
+.aether-cursor {
+    width: 32px;
+    height: 32px;
+    border: 1px solid var(--color-cyan);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    mix-blend-mode: difference;
+    transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                height 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), 
+                background-color 0.3s ease, 
+                border-color 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-size: 8px;
+    font-weight: 800;
+    color: transparent;
+    letter-spacing: 1px;
+}
+
+.aether-cursor-dot {
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-violet);
+    border-radius: 50%;
+    position: fixed;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 10000;
+    mix-blend-mode: difference;
+    transition: transform 0.1s ease;
+}
+
+/* Active Hover cursor state */
+.aether-cursor.hovering {
+    width: 70px;
+    height: 70px;
+    background-color: rgba(6, 182, 212, 0.1);
+    border-color: var(--color-violet);
+    color: #fff;
+    mix-blend-mode: normal;
+}
+
+/* ==========================================================================
+   STRUCTURE UTILITIES
+   ========================================================================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+section {
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Typography Design system */
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.gradient-text {
+    background: linear-gradient(135deg, var(--color-cyan) 0%, var(--color-violet) 50%, var(--color-primary) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.section-tag {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: var(--color-cyan);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: inline-block;
+    border-bottom: 1px solid rgba(6, 182, 212, 0.3);
+    padding-bottom: 4px;
+}
+
+.section-title {
+    font-size: 3rem;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+}
+
+.section-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 3rem auto;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* ==========================================================================
+   NAVIGATION BAR
+   ========================================================================== */
+.aether-header {
+    height: var(--header-height);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid var(--glass-border);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    background-color: rgba(3, 3, 7, 0.7);
+    transition: var(--transition-smooth);
+}
+
+.nav-container {
+    max-width: 1300px;
+    height: 100%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 2rem;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    font-size: 1.5rem;
+    color: var(--text-primary);
+}
+
+.logo-symbol {
+    color: var(--color-cyan);
+    font-family: var(--font-body);
+    font-weight: 700;
+    text-shadow: var(--glow-cyan);
+}
+
+.logo-text {
+    letter-spacing: 1px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+.nav-link {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.95rem;
+    position: relative;
+    padding: 8px 0;
+    transition: var(--transition-quick);
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-cyan), var(--color-violet));
+    transition: var(--transition-smooth);
+}
+
+.nav-link:hover {
+    color: var(--text-primary);
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+/* Custom CTA Button */
+.cta-button {
+    text-decoration: none;
+    color: var(--text-primary);
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid var(--color-primary);
+    padding: 10px 22px;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: var(--transition-smooth);
+    box-shadow: inset 0 0 12px rgba(99, 102, 241, 0.15);
+}
+
+.cta-button:hover {
+    background: var(--color-primary);
+    box-shadow: var(--glow-indigo);
+    transform: translateY(-2px);
+}
+
+.arrow-icon {
+    transition: transform 0.3s ease;
+}
+
+.cta-button:hover .arrow-icon {
+    transform: translateX(4px);
+}
+
+/* Mobile Toggle Hamburger */
+.mobile-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 1001;
+}
+
+.bar {
+    width: 25px;
+    height: 2px;
+    background-color: var(--text-primary);
+    transition: var(--transition-quick);
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero-section {
+    min-height: 100vh;
+    padding-top: calc(var(--header-height) + 50px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.hero-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 6px 14px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+}
+
+.badge-pulse {
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--color-cyan);
+    animation: pulseGlow 1.5s infinite alternate ease-in-out;
+}
+
+@keyframes pulseGlow {
+    0% { transform: scale(0.9); opacity: 0.5; }
+    100% { transform: scale(1.3); opacity: 1; }
+}
+
+.hero-title {
+    font-size: 4.5rem;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+}
+
+.hero-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-secondary);
+    margin-bottom: 2.5rem;
+    max-width: 550px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.btn-primary {
+    text-decoration: none;
+    color: #fff;
+    background: linear-gradient(135deg, var(--color-primary), var(--color-cyan));
+    padding: 16px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    transition: var(--transition-smooth);
+    box-shadow: var(--glow-cyan);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(6, 182, 212, 0.4);
+}
+
+.btn-secondary {
+    text-decoration: none;
+    color: var(--text-primary);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: rgba(255, 255, 255, 0.02);
+    padding: 16px 32px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: var(--transition-smooth);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--text-primary);
+    transform: translateY(-3px);
+}
+
+/* Interactive Futuristic Hologram Frame */
+.hero-visual {
+    display: flex;
+    justify-content: center;
+}
+
+.hologram-frame {
+    width: 100%;
+    max-width: 440px;
+    height: 380px;
+    background: rgba(10, 10, 20, 0.45);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 12px;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: 1.25rem;
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(99, 102, 241, 0.1), 0 20px 40px rgba(0,0,0,0.5);
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    transition: border-color 0.4s ease, box-shadow 0.4s ease, transform 0.1s ease;
+}
+
+.hologram-frame:hover {
+    border-color: var(--color-cyan);
+    box-shadow: inset 0 0 25px rgba(6, 182, 212, 0.15), 0 25px 50px rgba(6, 182, 212, 0.1);
+}
+
+.hologram-glow {
+    position: absolute;
+    inset: 0;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.05) 0%, rgba(217, 70, 239, 0.05) 100%);
+    pointer-events: none;
+}
+
+.hologram-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+.window-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+.window-dot.red { background-color: #ef4444; }
+.window-dot.yellow { background-color: #eab308; }
+.window-dot.green { background-color: #22c55e; }
+
+.window-title {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    margin-left: 8px;
+    font-family: monospace;
+}
+
+.hologram-content pre {
+    font-family: monospace;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: #e2e8f0;
+    overflow-x: auto;
+}
+
+/* Syntax colors */
+.c-keyword { color: #f472b6; }
+.c-var { color: #06b6d4; }
+.c-class { color: #eab308; }
+.c-number { color: #fb7185; }
+.c-bool { color: #38bdf8; }
+.c-str { color: #34d399; }
+.c-fn { color: #60a5fa; }
+
+.hologram-footer {
+    position: absolute;
+    bottom: 15px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-family: monospace;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: 10px;
+}
+
+.hologram-status {
+    color: var(--color-cyan);
+    animation: blinker 1.5s infinite step-end;
+}
+
+@keyframes blinker {
+    50% { opacity: 0.3; }
+}
+
+/* Scroll down Indicator */
+.scroll-indicator {
+    align-self: center;
+    margin-top: 4rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.mouse-icon {
+    width: 20px;
+    height: 35px;
+    border: 2px solid var(--text-muted);
+    border-radius: 20px;
+    position: relative;
+}
+
+.wheel {
+    width: 4px;
+    height: 8px;
+    background-color: var(--color-cyan);
+    border-radius: 2px;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: scrollWheel 1.5s infinite ease-in-out;
+}
+
+@keyframes scrollWheel {
+    0% { transform: translate(-50%, 0); opacity: 1; }
+    100% { transform: translate(-50%, 15px); opacity: 0; }
+}
+
+.scroll-text {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* ==========================================================================
+   SERVICES SECTION (Our Dimension)
+   ========================================================================== */
+.services-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 3.5rem;
+    align-items: center;
+}
+
+.services-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.service-card {
+    background: rgba(15, 15, 30, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    transition: var(--transition-smooth);
+}
+
+.service-card:hover {
+    border-color: rgba(99, 102, 241, 0.3);
+    background: rgba(15, 15, 30, 0.45);
+    transform: translateX(10px) translateY(-2px);
+}
+
+.card-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(99, 102, 241, 0.06) 0%, transparent 60%);
+}
+
+.service-icon {
+    color: var(--color-cyan);
+    margin-bottom: 1rem;
+    transition: transform 0.3s ease;
+}
+
+.service-card:hover .service-icon {
+    transform: scale(1.1) rotate(5deg);
+    color: var(--color-violet);
+}
+
+.service-card .service-title {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.service-description {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 1.25rem;
+}
+
+.service-metric {
+    font-size: 0.75rem;
+    color: var(--color-cyan);
+    font-weight: 700;
+    font-family: monospace;
+    letter-spacing: 1px;
+    border: 1px solid rgba(6, 182, 212, 0.15);
+    padding: 4px 10px;
+    border-radius: 4px;
+    background: rgba(6, 182, 212, 0.03);
+    display: inline-block;
+}
+
+/* IDE Code Monitor Visual */
+.code-monitor {
+    background: #020205;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 12px;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.9), 0 20px 40px rgba(0,0,0,0.6);
+    height: 380px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.monitor-header {
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 10px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.monitor-dots::before {
+    content: '';
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #ef4444;
+    border-radius: 50%;
+    box-shadow: 12px 0 #eab308, 24px 0 #22c55e;
+    margin-right: 30px;
+}
+
+.monitor-tag {
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.monitor-screen {
+    padding: 1.5rem;
+    flex: 1;
+    overflow-y: auto;
+    font-family: monospace;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: #38bdf8; /* terminal look */
+}
+
+/* ==========================================================================
+   BLUEPRINT SECTION (Process timeline)
+   ========================================================================== */
+.blueprint-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.blueprint-graphic {
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.blueprint-svg-wrapper {
+    width: 320px;
+    height: 320px;
+    position: relative;
+}
+
+.morphing-svg {
+    width: 100%;
+    height: 100%;
+}
+
+#morphing-path {
+    transition: d 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.blueprint-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.timeline-step {
+    display: flex;
+    gap: 1.5rem;
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 1.5rem;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+}
+
+.timeline-step:hover,
+.timeline-step.active {
+    background: rgba(99, 102, 241, 0.05);
+    border-color: rgba(99, 102, 241, 0.3);
+    transform: translateX(8px);
+}
+
+.step-num {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    transition: var(--transition-quick);
+}
+
+.timeline-step.active .step-num {
+    color: var(--color-cyan);
+    text-shadow: var(--glow-cyan);
+}
+
+.step-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+}
+
+.step-description {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+/* ==========================================================================
+   PORTFOLIO SECTION (The Portal)
+   ========================================================================== */
+.portfolio-filters {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 3.5rem;
+}
+
+.filter-btn {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: var(--text-secondary);
+    padding: 10px 22px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-weight: 500;
+    transition: var(--transition-quick);
+}
+
+.filter-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text-primary);
+}
+
+.filter-btn.active {
+    background: #fff;
+    border-color: #fff;
+    color: #000;
+    font-weight: 600;
+}
+
+.portfolio-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+.portfolio-card {
+    background: rgba(10, 10, 20, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+    display: flex;
+    flex-direction: column;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(99, 102, 241, 0.3);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+}
+
+.project-media {
+    position: relative;
+    padding: 2.5rem 1.5rem 0 1.5rem;
+    background: rgba(255,255,255,0.01);
+    height: 240px;
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 50%, rgba(3, 3, 7, 0.9) 100%);
+    z-index: 2;
+}
+
+.mockup-frame {
+    width: 100%;
+    max-width: 280px;
+    height: 100%;
+    background: #0b0b14;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px 8px 0 0;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 -5px 15px rgba(0,0,0,0.5);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.portfolio-card:hover .mockup-frame {
+    transform: translateY(-8px) scale(1.03);
+}
+
+.mockup-dots {
+    padding: 8px;
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.mockup-dots .dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.2);
+}
+
+.mockup-screen {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    background: #020205;
+}
+
+/* Scrolling animation in frame */
+.simulated-content {
+    padding: 1rem;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    transition: transform 3s ease;
+}
+
+.portfolio-card:hover .simulated-content {
+    transform: translateY(-40px);
+}
+
+.sim-hero {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--color-cyan);
+    margin-bottom: 8px;
+}
+
+.sim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+}
+
+.sim-box {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.05);
+    padding: 6px;
+    font-size: 0.55rem;
+    color: var(--text-muted);
+    border-radius: 3px;
+}
+
+.screen-1 { background-color: #030307; }
+.screen-2 { background-color: #080312; }
+.screen-3 { background-color: #010403; }
+
+.watch-visual {
+    width: 30px;
+    height: 30px;
+    border: 1px solid var(--color-violet);
+    border-radius: 50%;
+    margin-top: 10px;
+    position: relative;
+    animation: rotateDome 10s infinite linear;
+}
+
+.particle-cluster {
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: var(--color-cyan);
+    box-shadow: 0 0 10px var(--color-cyan);
+    margin-top: 15px;
+}
+
+.project-info {
+    padding: 1.5rem;
+    background: rgba(10, 10, 20, 0.45);
+    border-top: 1px solid rgba(255,255,255,0.03);
+}
+
+.project-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.25rem;
+}
+
+.project-tags {
+    font-size: 0.7rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* ==========================================================================
+   TELEMETRY & METRICS
+   ========================================================================== */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-bottom: 4rem;
+}
+
+.stat-card {
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 2.5rem;
+    border-radius: 12px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: var(--transition-smooth);
+}
+
+.stat-card:hover {
+    border-color: rgba(6, 182, 212, 0.3);
+    background: rgba(6, 182, 212, 0.02);
+    transform: translateY(-4px);
+}
+
+.stat-num {
+    display: inline-block;
+    font-size: 3.5rem;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    color: var(--color-cyan);
+}
+
+.stat-plus {
+    display: inline-block;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-violet);
+    margin-left: 2px;
+}
+
+.stat-label {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+/* Client review testimonial dome */
+.testimonial-dome {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(10, 10, 20, 0.5);
+    border: 1px solid rgba(99, 102, 241, 0.15);
+    padding: 3rem;
+    border-radius: 20px;
+    position: relative;
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    box-shadow: inset 0 0 30px rgba(99, 102, 241, 0.05), 0 20px 40px rgba(0,0,0,0.4);
+    overflow: hidden;
+}
+
+.dome-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    pointer-events: none;
+    background: radial-gradient(circle, rgba(99, 102, 241, 0.04) 0%, transparent 60%);
+}
+
+.testimonial-slide {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    text-align: center;
+}
+
+.client-quote {
+    font-size: 1.35rem;
+    line-height: 1.6;
+    color: var(--text-primary);
+    font-style: italic;
+    font-family: var(--font-heading);
+}
+
+.client-meta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.client-avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-cyan), var(--color-violet));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-heading);
+    font-weight: 800;
+    color: #fff;
+    font-size: 1.1rem;
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.3);
+}
+
+.client-name {
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: left;
+}
+
+.client-role {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-align: left;
+    display: block;
+}
+
+/* ==========================================================================
+   CONTACT SECTION & FUTURISTIC FORM
+   ========================================================================== */
+.contact-layout {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 5rem;
+    align-items: center;
+}
+
+.contact-description {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin-bottom: 3rem;
+}
+
+.contact-methods {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.method-card {
+    background: rgba(255, 255, 255, 0.01);
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    padding: 1.25rem 1.75rem;
+    border-radius: 8px;
+}
+
+.method-title {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 0.25rem;
+}
+
+.method-val {
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--color-cyan);
+}
+
+/* Glass Conduits form styling */
+.contact-form-wrapper {
+    background: rgba(10, 10, 20, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 16px;
+    padding: 2.5rem;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: monospace;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    padding-bottom: 12px;
+    margin-bottom: 2rem;
+}
+
+.terminal-indicator {
+    width: 6px;
+    height: 6px;
+    background-color: var(--color-cyan);
+    border-radius: 50%;
+    animation: pulseGlow 1s infinite alternate ease-in-out;
+}
+
+.connection-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+    transition: var(--transition-smooth);
+}
+
+.input-group {
+    position: relative;
+    width: 100%;
+}
+
+.form-input {
+    width: 100%;
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    color: var(--text-primary);
+    padding: 10px 0;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    outline: none;
+    transition: var(--transition-quick);
+}
+
+.form-label {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    pointer-events: none;
+    transition: var(--transition-smooth);
+}
+
+.input-border {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-cyan), var(--color-violet));
+    transition: var(--transition-smooth);
+}
+
+/* Floating label states */
+.form-input:focus ~ .form-label,
+.form-input:not(:placeholder-shown) ~ .form-label {
+    top: -12px;
+    font-size: 0.7rem;
+    color: var(--color-cyan);
+    font-weight: 700;
+}
+
+.form-input:focus ~ .input-border {
+    width: 100%;
+}
+
+.form-input:focus {
+    border-color: transparent;
+}
+
+/* Dropdown select custom styling override */
+.custom-select {
+    appearance: none;
+    -webkit-appearance: none;
+    background-color: transparent;
+    cursor: pointer;
+}
+
+.custom-select option {
+    background-color: var(--bg-obsidian);
+    color: var(--text-primary);
+    padding: 10px;
+}
+
+/* Submit Signal button */
+.submit-btn {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-cyan));
+    border: none;
+    color: #fff;
+    padding: 16px 28px;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    transition: var(--transition-smooth);
+    box-shadow: var(--glow-cyan);
+    margin-top: 1rem;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(6, 182, 212, 0.35);
+}
+
+.spark-icon {
+    transition: transform 0.3s ease;
+}
+
+.submit-btn:hover .spark-icon {
+    transform: rotate(15deg) scale(1.1);
+}
+
+/* Connection conduit Success state */
+.form-success-hologram {
+    position: absolute;
+    inset: 2.5rem;
+    background: rgba(10, 10, 20, 0.9);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 1.5rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: var(--transition-smooth);
+    transform: scale(0.95);
+}
+
+.form-success-hologram.triggered {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+.success-radial {
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: radial-gradient(circle, rgba(6, 182, 212, 0.1) 0%, transparent 70%);
+    pointer-events: none;
+}
+
+.success-icon {
+    animation: rotateDome 25s infinite linear;
+}
+
+@keyframes rotateDome {
+    0% { transform: rotate(0); }
+    100% { transform: rotate(360deg); }
+}
+
+.success-title {
+    font-size: 1.75rem;
+    color: var(--color-cyan);
+}
+
+.success-desc {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    max-width: 320px;
+}
+
+/* ==========================================================================
+   FOOTER SECTION
+   ========================================================================== */
+.aether-footer {
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+    background: rgba(2, 2, 4, 0.85);
+    padding: 80px 0 0 0;
+    position: relative;
+    z-index: 10;
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 4rem;
+    padding-bottom: 60px;
+}
+
+.footer-desc {
+    color: var(--text-secondary);
+    margin-top: 1rem;
+    max-width: 350px;
+    font-size: 0.9rem;
+}
+
+.footer-right {
+    display: flex;
+    gap: 4rem;
+    justify-content: flex-end;
+}
+
+.footer-links-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.group-title {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+.footer-link-item {
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    transition: var(--transition-quick);
+}
+
+.footer-link-item:hover {
+    color: var(--color-cyan);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.03);
+    padding: 30px 0;
+}
+
+.footer-bottom-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.matrix-status {
+    color: var(--color-cyan);
+    font-weight: 700;
+    font-family: monospace;
+}
+
+/* ==========================================================================
+   RESPONSIVENESS AND TABLET BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+    .hero-container {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+        text-align: center;
+    }
+    
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .hero-subtitle {
+        margin-left: auto;
+        margin-right: auto;
+    }
+    
+    .hero-title {
+        font-size: 3.5rem;
+    }
+    
+    .services-layout {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+    }
+    
+    .code-monitor {
+        height: 300px;
+    }
+
+    .sandbox-workspace {
+        grid-template-columns: 1fr;
+    }
+
+    .blueprint-layout {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .blueprint-graphic {
+        order: 2;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+        gap: 3.5rem;
+    }
+
+    .footer-content {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .footer-right {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 768px) {
+    html {
+        font-size: 15px;
+    }
+
+    .section-title {
+        font-size: 2.25rem;
+    }
+
+    .hero-title {
+        font-size: 2.75rem;
+    }
+
+    .nav-links {
+        display: none;
+    }
+
+    .nav-actions {
+        display: none;
+    }
+
+    .mobile-toggle {
+        display: flex;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Hide trailing cursor on touch-based mobile viewports */
+    .aether-cursor,
+    .aether-cursor-dot {
+        display: none !important;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+        position: fixed;
+        top: var(--header-height);
+        left: 0;
+        width: 100vw;
+        height: calc(100vh - var(--header-height));
+        background: rgba(3, 3, 7, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        z-index: 999;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transform: translateY(-100%);
+        opacity: 0;
+        transition: var(--transition-smooth);
+        pointer-events: none;
+    }
+
+    .mobile-drawer.open {
+        transform: translateY(0);
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .mobile-nav-links {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2.5rem;
+    }
+
+    .mobile-link {
+        font-family: var(--font-heading);
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: var(--transition-quick);
+    }
+
+    .mobile-link:hover {
+        color: var(--color-cyan);
+    }
+
+    .mobile-cta-btn {
+        background: linear-gradient(135deg, var(--color-primary), var(--color-cyan));
+        color: #fff;
+        padding: 12px 28px;
+        border-radius: 50px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .sandbox-inner.bento {
+        grid-template-columns: 1fr;
+    }
+    .sandbox-inner.bento .box-2 { grid-column: auto; grid-row: auto; }
+}
+    </style>
 </head>
 <body>
 
-  <!-- --- HTML5 PARTICLE CANVAS --- -->
-  <canvas id="petal-canvas"></canvas>
-  <div class="background-glow"></div>
+    <!-- Aether Trailing Custom Cursor -->
+    <div id="aether-cursor" class="aether-cursor"></div>
+    <div id="aether-cursor-dot" class="aether-cursor-dot"></div>
 
-  <!-- --- HANGING MARIGOLD TORAN GARLANDS --- -->
-  <div class="marigold-container">
-    <div class="marigold-string"></div>
-    <div class="marigold-string"></div>
-    <div class="marigold-string"></div>
-    <div class="marigold-string"></div>
-    <div class="marigold-string"></div>
-    <div class="marigold-string"></div>
-    <div class="marigold-string"></div>
-    <div class="marigold-string"></div>
-    <div class="marigold-string"></div>
-    <div class="marigold-string"></div>
-    <div class="marigold-string"></div>
-    <div class="marigold-string"></div>
-  </div>
+    <!-- Cosmic Background Canvas -->
+    <canvas id="nebula-canvas"></canvas>
 
-  <!-- --- THE PRELOADER (SHUBH AARAMBH) --- -->
-  <div id="preloader">
-    <!-- Spinning Royal Mandala SVG -->
-    <svg class="preloader-mandala" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="45" />
-      <circle cx="50" cy="50" r="38" stroke-dasharray="6, 3" />
-      <path d="M 50 5 C 45 20, 55 20, 50 5 Z M 50 95 C 45 80, 55 80, 50 95 Z M 5 50 C 20 45, 20 55, 5 50 Z M 95 50 C 80 45, 80 55, 95 50 Z" />
-      <path d="M 18 18 C 30 25, 25 35, 18 18 Z M 82 82 C 70 75, 75 65, 82 82 Z M 18 82 C 30 75, 25 65, 18 82 Z M 82 18 C 70 25, 75 35, 82 18 Z" />
-      <circle cx="50" cy="50" r="10" />
-      <!-- Center Ganesha Outline -->
-      <path d="M 48 45 Q 52 42, 52 47 Q 52 52, 48 54 Q 50 56, 52 54" stroke-width="1" />
-    </svg>
-    <h1 class="preloader-title">SHUBH VIVAH</h1>
-    <p class="preloader-subtitle">Aarav & Ishika</p>
-    <button class="preloader-btn">Enter Celebration</button>
-    <p class="preloader-status">Tuning instruments & scattering marigolds...</p>
-  </div>
-
-  <!-- --- FLOATING AUDIO PLAYER --- -->
-  <div class="audio-controller">
-    <button class="audio-play-btn" aria-label="Toggle background music">
-      <!-- Play Icon -->
-      <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-    </button>
-    <div class="audio-waves">
-      <div class="audio-wave-bar"></div>
-      <div class="audio-wave-bar"></div>
-      <div class="audio-wave-bar"></div>
-      <div class="audio-wave-bar"></div>
-      <div class="audio-wave-bar"></div>
-    </div>
-    <div class="audio-info">
-      <span class="audio-title">Shehnai Tune</span>
-      <span class="audio-status">Muted</span>
-    </div>
-  </div>
-
-  <!-- --- NAVIGATION HEADER --- -->
-  <header>
-    <a href="#hero" class="logo" aria-label="Vivah Home">
-      <svg class="logo-icon" viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="3" />
-        <path d="M 50 20 Q 60 35, 50 50 Q 40 35, 50 20 Z" fill="currentColor" />
-        <path d="M 50 80 Q 60 65, 50 50 Q 40 65, 50 80 Z" fill="currentColor" />
-        <path d="M 20 50 Q 35 60, 50 50 Q 35 40, 20 50 Z" fill="currentColor" />
-        <path d="M 80 50 Q 65 60, 50 50 Q 65 40, 80 50 Z" fill="currentColor" />
-      </svg>
-      <span>VIVAH</span>
-    </a>
-    
-    <button class="mobile-nav-toggle" aria-label="Toggle menu">☰</button>
-    
-    <nav>
-      <a href="#hero" class="nav-link active">Home</a>
-      <a href="#story" class="nav-link">Our Story</a>
-      <a href="#events" class="nav-link">Utsav</a>
-      <a href="#gallery" class="nav-link">Gallery</a>
-      <a href="#blessings" class="nav-link">Blessings</a>
-      <button class="nav-rsvp-btn" onclick="document.getElementById('rsvp').scrollIntoView({behavior: 'smooth'})">RSVP</button>
-    </nav>
-  </header>
-
-  <!-- --- MAIN SECTIONS CONTAINER --- -->
-  <main>
-
-    <!-- 1. HERO SECTION -->
-    <section id="hero">
-      <div class="section-container visible">
-        <div class="hero-mandala-container">
-          <!-- Spinning Decorative Layer -->
-          <svg class="hero-mandala-glow" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="46" stroke-dasharray="2, 4" />
-            <path d="M 50 4 Q 46 15, 42 4 Q 50 12, 58 4" />
-            <path d="M 50 96 Q 46 85, 42 96 Q 50 88, 58 96" />
-            <path d="M 4 50 Q 15 46, 4 42 Q 12 50, 4 58" />
-            <path d="M 96 50 Q 85 46, 96 42 Q 88 50, 96 58" />
-          </svg>
-          <!-- Main Inner Mandala -->
-          <svg class="hero-mandala-main" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="40" />
-            <path d="M 50 10 C 40 25, 60 25, 50 10 Z M 50 90 C 40 75, 60 75, 50 90 Z M 10 50 C 25 40, 25 60, 10 50 Z M 90 50 C 75 40, 75 60, 90 50 Z" />
-            <circle cx="50" cy="50" r="24" stroke-dasharray="4, 2" />
-            <circle cx="50" cy="50" r="8" />
-          </svg>
-        </div>
-
-        <h2 class="hero-couple-names">Aarav <span class="hero-and">&</span> Ishika</h2>
-        <p class="hero-tagline">Together with their families, invite you to share their joy</p>
-        <p class="hero-date">12 . 12 . 2026 | Udaipur, Rajasthan</p>
-
-        <!-- Dynamic Countdown Timer -->
-        <div class="countdown-container">
-          <div class="countdown-box">
-            <span class="countdown-number" id="days">00</span>
-            <span class="countdown-label">Days</span>
-          </div>
-          <div class="countdown-box">
-            <span class="countdown-number" id="hours">00</span>
-            <span class="countdown-label">Hrs</span>
-          </div>
-          <div class="countdown-box">
-            <span class="countdown-number" id="mins">00</span>
-            <span class="countdown-label">Mins</span>
-          </div>
-          <div class="countdown-box">
-            <span class="countdown-number" id="secs">00</span>
-            <span class="countdown-label">Secs</span>
-          </div>
-        </div>
-
-        <div class="hero-ctas">
-          <button class="btn-primary trigger-invite-btn">Open E-Invite</button>
-          <button class="btn-secondary" onclick="document.getElementById('rsvp').scrollIntoView({behavior: 'smooth'})">Reserve Seat</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- 2. E-INVITE 3D SCROLL MODAL (POPUP) -->
-    <div class="invite-overlay" id="invite-overlay">
-      <button class="invite-close-btn" aria-label="Close Invitation">&times;</button>
-      
-      <div class="invite-card-wrapper">
-        <!-- Folded Envelope Front -->
-        <div class="invite-envelope">
-          <div class="envelope-frame"></div>
-          <!-- Royal Mandala -->
-          <svg class="envelope-mandala" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="42" stroke-width="2" />
-            <path d="M 50 8 C 42 22, 58 22, 50 8 Z M 50 92 C 42 78, 58 78, 50 92 Z M 8 50 C 22 42, 22 58, 8 50 Z M 92 50 C 78 42, 78 58, 92 50 Z" />
-            <circle cx="50" cy="50" r="18" fill="none" stroke-width="1.5" />
-          </svg>
-          <h3 class="envelope-title">Royal Invitation</h3>
-          <p class="envelope-instruction">Aarav & Ishika</p>
-          <div class="envelope-seal">A & I</div>
-          <p class="envelope-instruction" style="font-size:0.75rem;">Click seal to unroll scroll</p>
-        </div>
-
-        <!-- Ivory Scroll Unfolded Content -->
-        <div class="invite-scroll">
-          <svg class="scroll-mandala" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="40" fill="none" stroke-width="2" />
-            <path d="M 50 15 Q 60 30, 50 45 Q 40 30, 50 15 Z" fill="currentColor" />
-            <path d="M 50 85 Q 60 70, 50 55 Q 40 70, 50 85 Z" fill="currentColor" />
-          </svg>
-          
-          <h4 class="scroll-greetings">|| Shree Ganeshaya Namah ||</h4>
-          <blockquote class="scroll-shlok">
-            "Vakratunda Mahakaya Suryakoti Samaprabha,<br>
-            Nirvighnam Kuru Me Deva Sarvakaryeshu Sarvada."
-          </blockquote>
-          
-          <p class="scroll-invitation-text">
-            Under the starlit skies and with holy blessings, we request the honor of your presence to celebrate the grand union of our souls.
-          </p>
-          
-          <h3 class="scroll-couple">Aarav & Ishika</h3>
-          
-          <div class="scroll-details">
-            <div class="scroll-detail-item">
-              <span class="scroll-label">Auspicious Muhurat</span>
-              <div class="scroll-val">Saturday, December 12, 2026</div>
+    <!-- Navigation Header -->
+    <header class="aether-header">
+        <div class="nav-container">
+            <a href="#" class="nav-logo" data-hover-label="HOME">
+                <span class="logo-symbol">&lt;A&gt;</span>
+                <span class="logo-text">AETHERIUM</span>
+            </a>
+            <nav class="nav-links">
+                <a href="#services" class="nav-link" data-hover-label="DIMENSION">Dimension</a>
+                <a href="#portal" class="nav-link" data-hover-label="PORTAL">Portal</a>
+                <a href="#blueprint" class="nav-link" data-hover-label="BLUEPRINT">Blueprint</a>
+                <a href="#telemetry" class="nav-link" data-hover-label="TELEMETRY">Telemetry</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="#contact" class="cta-button" data-hover-label="TRANSMIT">
+                    <span>Send Signal</span>
+                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="arrow-icon"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </a>
             </div>
-            <div class="scroll-detail-item" style="margin-top:15px;">
-              <span class="scroll-label">Royal Venue</span>
-              <div class="scroll-val" style="font-size:1rem;">The Taj Lake Palace,<br>Udaipur, Rajasthan</div>
-            </div>
-          </div>
-
-          <p class="scroll-invitation-text" style="font-size:0.78rem; font-style:italic;">
-            "Let the drums of joy beat, and the marigold petals shower, as we promise a lifetime together."
-          </p>
-          
-          <button class="btn-primary" style="margin-top:auto;" onclick="document.getElementById('rsvp').scrollIntoView({behavior: 'smooth'}); document.getElementById('invite-overlay').classList.remove('active'); document.body.style.overflow='auto';">RSVP Now</button>
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-toggle" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
         </div>
-      </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div class="mobile-drawer">
+        <nav class="mobile-nav-links">
+            <a href="#services" class="mobile-link">Dimension</a>
+            <a href="#portal" class="mobile-link">Portal</a>
+            <a href="#blueprint" class="mobile-link">Blueprint</a>
+            <a href="#telemetry" class="mobile-link">Telemetry</a>
+            <a href="#contact" class="mobile-cta-btn">Send Signal</a>
+        </nav>
     </div>
 
-    <!-- 3. OUR STORY SECTION -->
-    <section id="story">
-      <div class="section-container">
-        <div class="section-header">
-          <span class="section-pretitle">The Journey of Love</span>
-          <h2 class="section-title">Safar-e-Mohabbat</h2>
-          <div class="divider">
-            <div class="divider-line"></div>
-            <svg class="divider-icon" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-            <div class="divider-line"></div>
-          </div>
-        </div>
-
-        <div class="story-container">
-          <!-- Procedurally generated vector Indian Palace Mandala Graphic -->
-          <div class="story-visual">
-            <svg class="story-portrait-svg" viewBox="0 0 400 500">
-              <defs>
-                <linearGradient id="palaceGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="#dfba4f" />
-                  <stop offset="100%" stop-color="#a17d1f" />
-                </linearGradient>
-              </defs>
-              <!-- Glowing background halo -->
-              <circle cx="200" cy="200" r="120" fill="none" stroke="url(#palaceGrad)" stroke-width="0.75" opacity="0.3"/>
-              <!-- Majestic palace arch contour -->
-              <path d="M 40 500 L 40 280 C 40 100, 360 100, 360 280 L 360 500" fill="none" stroke="url(#palaceGrad)" stroke-width="3" />
-              <path d="M 50 500 L 50 290 Q 200 130, 350 290 L 350 500" fill="none" stroke="url(#palaceGrad)" stroke-width="1.5" stroke-dasharray="6,4" />
-              
-              <!-- Delicate mandala centerpiece hanging from arch -->
-              <g transform="translate(200, 200)">
-                <circle cx="0" cy="0" r="70" fill="none" stroke="url(#palaceGrad)" stroke-width="1.5" />
-                <path d="M 0 -70 C 15 -45, -15 -45, 0 -70 Z M 0 70 C 15 45, -15 45, 0 70 Z M -70 0 C -45 -15, -45 15, -70 0 Z M 70 0 C 45 -15, 45 15, 70 0 Z" fill="url(#palaceGrad)" opacity="0.8"/>
-                <circle cx="0" cy="0" r="30" fill="none" stroke="url(#palaceGrad)" stroke-width="2" />
-                <!-- Hearts intersecting -->
-                <path d="M 0 -12 C 3 -5, 12 -5, 0 8 C -12 -5, -3 -5, 0 -12" fill="url(#palaceGrad)" />
-              </g>
-              <!-- Traditional Indian Lanterns dangling -->
-              <line x1="80" y1="200" x2="80" y2="280" stroke="url(#palaceGrad)" stroke-width="1" />
-              <polygon points="70,280 90,280 95,300 80,315 65,300" fill="url(#palaceGrad)" opacity="0.8" />
-              
-              <line x1="320" y1="200" x2="320" y2="280" stroke="url(#palaceGrad)" stroke-width="1" />
-              <polygon points="310,280 330,280 335,300 320,315 305,300" fill="url(#palaceGrad)" opacity="0.8" />
-            </svg>
-          </div>
-
-          <div class="story-text">
-            <p class="story-p">
-              It began in the winding, romantic alleys of Udaipur. Aarav, a visual architect with a heart for heritage, met Ishika, a classical musician whose sitar strings held the melody of the wind. A accidental collision of sheets at a heritage conservation site sparked a conversation that never ended.
-            </p>
-            <p class="story-p">
-              They spent months walking along the lakeshores of Pichola, discussing architectural motifs and ancient musical compositions. Between the shimmering lights of Udaipur’s palaces and quiet cups of cardamom tea, their friendship blossomed into a profound, soul-stirring love.
-            </p>
-            <p class="story-p">
-              Under a canopy of marigolds at the very palace where they first laughed together, Aarav promised a lifetime of support, and Ishika echoed it with a melody of her own. Now, they are ready to step into a new chapter of their lives.
-            </p>
-            <div class="story-signature">Aarav & Ishika</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. EVENTS SECTION -->
-    <section id="events">
-      <div class="section-container">
-        <div class="section-header">
-          <span class="section-pretitle">The Celebrations</span>
-          <h2 class="section-title">Utsav Timeline</h2>
-          <div class="divider">
-            <div class="divider-line"></div>
-            <svg class="divider-icon" viewBox="0 0 100 100">
-              <path d="M 50 15 C 40 30, 40 45, 50 60 C 60 45, 60 30, 50 15 Z" fill="none" stroke="currentColor" stroke-width="3" />
-              <circle cx="50" cy="50" r="10" fill="currentColor" />
-            </svg>
-            <div class="divider-line"></div>
-          </div>
-        </div>
-
-        <div class="events-grid">
-          <!-- Event 1: Haldi & Mehendi -->
-          <div class="event-card">
-            <svg class="event-card-bg-icon" viewBox="0 0 100 100">
-              <path d="M 50 10 A 40 40 0 1 0 50 90 A 40 40 0 1 0 50 10 Z" />
-            </svg>
-            <div class="event-icon-wrapper">
-              <!-- Flower/Henna SVG -->
-              <svg viewBox="0 0 24 24">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
-              </svg>
-            </div>
-            <h3 class="event-title">Haldi & Mehendi</h3>
-            <div class="event-time-date">Dec 11, 2026 | 11:00 AM</div>
-            <p class="event-details">
-              An energetic ceremony of turmeric paste application and henna staining. Expect folk singing, dhol beats, and heavy laughter by the pool garden.
-            </p>
-            <div class="event-dress-code">Dress Code: <strong>Saffron / Henna Green</strong></div>
-            <button class="event-btn" onclick="window.open('https://maps.google.com')">View Location</button>
-          </div>
-
-          <!-- Event 2: Sangeet Night -->
-          <div class="event-card">
-            <svg class="event-card-bg-icon" viewBox="0 0 100 100">
-              <path d="M 50 15 C 30 15, 30 85, 50 85 C 70 85, 70 15, 50 15 Z" />
-            </svg>
-            <div class="event-icon-wrapper">
-              <!-- Sitar/Music SVG -->
-              <svg viewBox="0 0 24 24">
-                <path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/>
-              </svg>
-            </div>
-            <h3 class="event-title">Sangeet Sandhya</h3>
-            <div class="event-time-date">Dec 11, 2026 | 06:30 PM</div>
-            <p class="event-details">
-              A grand celebration of music and dance performance by families. Put on your sparkling shoes and request a song for our playlist!
-            </p>
-            <div class="event-dress-code">Dress Code: <strong>Glitz & Royal Glamour</strong></div>
-            <button class="event-btn" onclick="window.open('https://maps.google.com')">View Location</button>
-          </div>
-
-          <!-- Event 3: Shubh Vivah -->
-          <div class="event-card" style="border-color:var(--color-gold);">
-            <svg class="event-card-bg-icon" viewBox="0 0 100 100" style="opacity: 0.15;">
-              <polygon points="50,5 95,50 50,95 5,50" />
-            </svg>
-            <div class="event-icon-wrapper" style="background:var(--gold-gradient); color:var(--color-crimson-dark);">
-              <!-- Fire/Sacred Alter SVG -->
-              <svg viewBox="0 0 24 24">
-                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
-              </svg>
-            </div>
-            <h3 class="event-title" style="color:var(--color-gold-light);">Shubh Vivah</h3>
-            <div class="event-time-date">Dec 12, 2026 | 10:00 AM</div>
-            <p class="event-details">
-              The sacred wedding ceremony featuring the phere (vows) around holy fire. Witness the culmination of Aarav & Ishika's beautiful love journey.
-            </p>
-            <div class="event-dress-code">Dress Code: <strong>Royal Traditional</strong></div>
-            <button class="event-btn" onclick="window.open('https://maps.google.com')">View Location</button>
-          </div>
-
-          <!-- Event 4: Reception -->
-          <div class="event-card">
-            <svg class="event-card-bg-icon" viewBox="0 0 100 100">
-              <circle cx="50" cy="50" r="35" />
-            </svg>
-            <div class="event-icon-wrapper">
-              <!-- Champagne Glasses SVG -->
-              <svg viewBox="0 0 24 24">
-                <path d="M21 5V3H3v2l8 9v5H6v2h12v-2h-5v-5l8-9zM7.43 7L5.65 5h12.7l-1.78 2H7.43z"/>
-              </svg>
-            </div>
-            <h3 class="event-title">Grand Reception</h3>
-            <div class="event-time-date">Dec 12, 2026 | 07:30 PM</div>
-            <p class="event-details">
-              An elegant evening feast celebrating the newly married couple. Join us for royal delicacies, speeches, and champagne toasts under the sky.
-            </p>
-            <div class="event-dress-code">Dress Code: <strong>Tuxedos & Evening Gowns</strong></div>
-            <button class="event-btn" onclick="window.open('https://maps.google.com')">View Location</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. GALLERY SECTION -->
-    <section id="gallery">
-      <div class="section-container">
-        <div class="section-header">
-          <span class="section-pretitle">Frozen Moments</span>
-          <h2 class="section-title">Tasveerein</h2>
-          <div class="divider">
-            <div class="divider-line"></div>
-            <svg class="divider-icon" viewBox="0 0 24 24">
-              <rect x="3" y="4" width="18" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>
-              <circle cx="12" cy="12" r="3" fill="currentColor"/>
-            </svg>
-            <div class="divider-line"></div>
-          </div>
-        </div>
-
-        <div class="gallery-grid">
-          <!-- Image 1 Cover (Procedural SVG illustration) -->
-          <div class="gallery-item" onclick="openLightbox('The Lake Proposal', 'Under the soft golden glow of floating lamps in Pichola, Aarav asked the question that made the universe stand still. She said yes, as the sitar chords played on the shore.', 'Sada Sukhi Raho')">
-            <div class="gallery-svg-cover">
-              <svg class="gallery-mandala" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="40" fill="none" stroke="currentColor" stroke-width="1.5" />
-                <path d="M 50 10 Q 55 30, 70 30 Q 55 35, 50 50 Q 45 35, 30 30 Q 45 30, 50 10 Z" fill="currentColor" />
-                <circle cx="50" cy="50" r="10" />
-              </svg>
-              <h3 class="gallery-caption">Lake Proposal</h3>
-              <p class="gallery-sub">Pichola, Udaipur</p>
-            </div>
-          </div>
-
-          <!-- Image 2 Cover -->
-          <div class="gallery-item" onclick="openLightbox('Pre-Wedding Sangeet Jam', 'A spontaneous melody. Ishika tuned her strings to the architectural rhythms Aarav sketched, cementing the harmony of woodwind and structural art.', 'Geet & Sangeet')">
-            <div class="gallery-svg-cover">
-              <svg class="gallery-mandala" viewBox="0 0 100 100">
-                <polygon points="50,10 90,50 50,90 10,50" fill="none" stroke="currentColor" stroke-width="1.5" />
-                <circle cx="50" cy="50" r="20" fill="currentColor" />
-              </svg>
-              <h3 class="gallery-caption">Sangeet Jam</h3>
-              <p class="gallery-sub">Acoustic Bliss</p>
-            </div>
-          </div>
-
-          <!-- Image 3 Cover -->
-          <div class="gallery-item" onclick="openLightbox('The Auspicious Roka', 'Tying the bond with golden threads and traditional sweets. Blessed by the grandparents, promising a lifetime of shared dreams.', 'Shubh Bandhan')">
-            <div class="gallery-svg-cover">
-              <svg class="gallery-mandala" viewBox="0 0 100 100">
-                <path d="M 50 5 C 20 20, 20 80, 50 95 C 80 80, 80 20, 50 5 Z" fill="none" stroke="currentColor" stroke-width="1.5" />
-                <circle cx="50" cy="50" r="12" />
-              </svg>
-              <h3 class="gallery-caption">Roka Ritual</h3>
-              <p class="gallery-sub">Sacred Promises</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- PHOTO MODAL LIGHTBOX SYSTEM -->
-    <div class="lightbox" id="photo-lightbox">
-      <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
-      <div class="lightbox-content">
-        <svg class="lightbox-mandala" viewBox="0 0 100 100">
-          <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="1" />
-          <path d="M 50 5 L 50 95 M 5 50 L 95 50 M 18 18 L 82 82 M 18 82 L 82 18" stroke="currentColor" stroke-width="0.5" />
-        </svg>
-        <div class="lightbox-detail">
-          <h3 class="lightbox-title" id="lightbox-title">Moments</h3>
-          <p class="lightbox-desc" id="lightbox-desc">Beautiful traditional description of Roka ceremonies.</p>
-          <span class="lightbox-blessing" id="lightbox-blessing">Shubh Aashirwad</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- 6. RSVP SECTION -->
-    <section id="rsvp">
-      <div class="section-container">
-        <div class="section-header">
-          <span class="section-pretitle">Will You Attend?</span>
-          <h2 class="section-title">Reserve Seat</h2>
-          <div class="divider">
-            <div class="divider-line"></div>
-            <svg class="divider-icon" viewBox="0 0 24 24">
-              <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/>
-            </svg>
-            <div class="divider-line"></div>
-          </div>
-        </div>
-
-        <div class="rsvp-card">
-          <svg class="rsvp-mandala-watermark" viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="45" fill="none" stroke="currentColor" stroke-width="1.5" />
-            <path d="M 50 5 Q 40 30, 50 45 Q 60 30, 50 5 Z M 50 95 Q 40 70, 50 55 Q 60 70, 50 95 Z" fill="currentColor" />
-          </svg>
-
-          <!-- Step Progression Line -->
-          <div class="rsvp-progress">
-            <div class="rsvp-progress-line"></div>
-            <div class="rsvp-progress-fill" id="rsvp-progress-fill"></div>
-            <div class="rsvp-step-indicator active">1</div>
-            <div class="rsvp-step-indicator">2</div>
-            <div class="rsvp-step-indicator">3</div>
-          </div>
-
-          <form id="wedding-rsvp-form">
-            <!-- Step 1: Guest Verification -->
-            <div class="rsvp-step active">
-              <h3 class="rsvp-step-title">Who is joining the celebration?</h3>
-              <div class="form-group">
-                <label for="rsvp-name" class="form-label">Full Name</label>
-                <input type="text" id="rsvp-name" class="form-input" placeholder="e.g. Rohan Malhotra" required>
-              </div>
-              <div class="rsvp-actions" style="justify-content: flex-end;">
-                <button type="button" class="btn-primary btn-rsvp-next">Next Step &rarr;</button>
-              </div>
-            </div>
-
-            <!-- Step 2: Event Attendance Checklist -->
-            <div class="rsvp-step">
-              <h3 class="rsvp-step-title">Select Attending Ceremonies</h3>
-              <div class="rsvp-events-list">
-                <div class="rsvp-event-row">
-                  <div class="rsvp-event-info">
-                    <div class="rsvp-event-name">Haldi & Mehendi</div>
-                    <div class="rsvp-event-date">Dec 11 | 11:00 AM</div>
-                  </div>
-                  <button type="button" class="rsvp-toggle-btn attending" data-event="haldi">ATTENDING</button>
+    <!-- Main Content Grid -->
+    <main>
+        
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section">
+            <div class="glow-orb orb-1"></div>
+            <div class="glow-orb orb-2"></div>
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge reveal-item">
+                        <span class="badge-pulse"></span>
+                        <span>The Next Dimension of Web Architecture</span>
+                    </div>
+                    <h1 class="hero-title reveal-item">
+                        We Sculpt <br>
+                        <span class="gradient-text">Digital Dimensions</span>
+                    </h1>
+                    <p class="hero-subtitle reveal-item">
+                        A creative engineering studio crafting highly interactive, fully animated, and premium web ecosystems that separate your business from the ordinary web matrix.
+                    </p>
+                    <div class="hero-buttons reveal-item">
+                        <a href="#portal" class="btn-primary custom-cursor-hover" data-cursor-text="PORTAL">
+                            <span>Explore Our Portal</span>
+                            <div class="btn-glow"></div>
+                        </a>
+                    </div>
                 </div>
 
-                <div class="rsvp-event-row">
-                  <div class="rsvp-event-info">
-                    <div class="rsvp-event-name">Sangeet Sandhya</div>
-                    <div class="rsvp-event-date">Dec 11 | 06:30 PM</div>
-                  </div>
-                  <button type="button" class="rsvp-toggle-btn attending" data-event="sangeet">ATTENDING</button>
-                </div>
+                <div class="hero-visual reveal-item">
+                    <!-- Interactive Futuristic Code Hologram Frame -->
+                    <div class="hologram-frame custom-cursor-hover" data-cursor-text="ROTATE">
+                        <div class="hologram-glow"></div>
+                        <div class="hologram-header">
+                            <div class="window-dot red"></div>
+                            <div class="window-dot yellow"></div>
+                            <div class="window-dot green"></div>
+                            <span class="window-title">aetherium_core.js</span>
+                        </div>
+                        <div class="hologram-content">
+                            <pre><code><span class="c-keyword">const</span> <span class="c-var">aetherium</span> = <span class="c-keyword">new</span> <span class="c-class">Studio</span>({
+  creativeLimits: <span class="c-number">Infinity</span>,
+  fluidPhysics: <span class="c-bool">true</span>,
+  aestheticStandard: <span class="c-str">"Ultra-Premium"</span>
+});
 
-                <div class="rsvp-event-row">
-                  <div class="rsvp-event-info">
-                    <div class="rsvp-event-name">Shubh Vivah (Wedding)</div>
-                    <div class="rsvp-event-date">Dec 12 | 10:00 AM</div>
-                  </div>
-                  <button type="button" class="rsvp-toggle-btn attending" data-event="wedding">ATTENDING</button>
-                </div>
+<span class="c-var">aetherium</span>.<span class="c-fn">sculpt</span>({
+  experience: <span class="c-str">"Immersive Storytelling"</span>,
+  animations: <span class="c-str">"60FPS Fluid"</span>,
+  impact: <span class="c-str">"Mind-Bending"</span>
+});
 
-                <div class="rsvp-event-row">
-                  <div class="rsvp-event-info">
-                    <div class="rsvp-event-name">Grand Reception</div>
-                    <div class="rsvp-event-date">Dec 12 | 07:30 PM</div>
-                  </div>
-                  <button type="button" class="rsvp-toggle-btn attending" data-event="reception">ATTENDING</button>
+<span class="c-keyword">export default</span> <span class="c-var">aetherium</span>;</code></pre>
+                        </div>
+                        <div class="hologram-footer">
+                            <span class="hologram-status">SYSTEM READY</span>
+                            <span class="hologram-coordinates">37.7749° N, 122.4194° W</span>
+                        </div>
+                    </div>
                 </div>
-              </div>
-              
-              <div class="rsvp-actions">
-                <button type="button" class="btn-secondary btn-rsvp-prev">&larr; Back</button>
-                <button type="button" class="btn-primary btn-rsvp-next">Next Step &rarr;</button>
-              </div>
             </div>
+            
+            <div class="scroll-indicator">
+                <span class="mouse-icon">
+                    <span class="wheel"></span>
+                </span>
+                <span class="scroll-text">Descend Into Dimension</span>
+            </div>
+        </section>
 
-            <!-- Step 3: Feasting Preferences & Sangeet Track requests -->
-            <div class="rsvp-step">
-              <h3 class="rsvp-step-title">Feast Choices & Tunes</h3>
-              
-              <div class="form-group">
-                <span class="form-label">Dietary Preference</span>
-                <div class="radio-cards-grid">
-                  <div class="radio-card selected" data-diet="veg">
-                    <span class="radio-card-icon">🟢</span>
-                    <span class="radio-card-label">Pure Veg</span>
-                  </div>
-                  <div class="radio-card" data-diet="non-veg">
-                    <span class="radio-card-icon">🔴</span>
-                    <span class="radio-card-label">Non-Veg</span>
-                  </div>
-                  <div class="radio-card" data-diet="jain">
-                    <span class="radio-card-icon">🔶</span>
-                    <span class="radio-card-label">Jain Food</span>
-                  </div>
-                  <div class="radio-card" data-diet="vegan">
-                    <span class="radio-card-icon">🌱</span>
-                    <span class="radio-card-label">Vegan</span>
-                  </div>
+        <!-- Services Section (Our Dimension) -->
+        <section id="services" class="services-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">01 / DIMENSION</span>
+                    <h2 class="section-title">Our Creative Disciplines</h2>
+                    <p class="section-subtitle">We deploy sophisticated design formulas and custom engineering to forge legendary web experiences.</p>
                 </div>
-              </div>
 
-              <div class="form-group">
-                <label for="rsvp-song" class="form-label">Sangeet Sangeet Playlist Request</label>
-                <input type="text" id="rsvp-song" class="form-input" placeholder="e.g. London Thumakda - Queen">
-              </div>
+                <div class="services-layout">
+                    <div class="services-grid">
+                        <div class="service-card custom-cursor-hover" data-cursor-text="MOTION" data-service="motion">
+                            <div class="card-glow"></div>
+                            <div class="service-icon">
+                                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+                            </div>
+                            <h3 class="service-title">Immersive Motion</h3>
+                            <p class="service-description">Fluid 3D-like rotations, custom canvas particle worlds, and scroll-storytelling that dynamically respond to human touch.</p>
+                            <span class="service-metric">100% Tailored Physics</span>
+                        </div>
 
-              <div class="form-group">
-                <label for="rsvp-blessing-text" class="form-label">Pave the Way with Blessings</label>
-                <textarea id="rsvp-blessing-text" rows="3" class="form-input" placeholder="Your warm greetings..." style="resize:none;"></textarea>
-              </div>
+                        <div class="service-card custom-cursor-hover" data-cursor-text="FRONTEND" data-service="frontend">
+                            <div class="card-glow"></div>
+                            <div class="service-icon">
+                                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+                            </div>
+                            <h3 class="service-title">Intelligent Frontend</h3>
+                            <p class="service-description">Lightning-fast architectures packed with beautiful glassmorphism, tailored styling formulas, and high SEO visibility.</p>
+                            <span class="service-metric">Sub-50ms Interaction Time</span>
+                        </div>
 
-              <div class="rsvp-actions">
-                <button type="button" class="btn-secondary btn-rsvp-prev">&larr; Back</button>
-                <button type="submit" class="btn-primary">Submit RSVP</button>
-              </div>
+                        <div class="service-card custom-cursor-hover" data-cursor-text="BRANDING" data-service="branding">
+                            <div class="card-glow"></div>
+                            <div class="service-icon">
+                                <svg viewBox="0 0 24 24" width="32" height="32" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path><path d="M2 12h20"></path></svg>
+                            </div>
+                            <h3 class="service-title">Digital Alchemy</h3>
+                            <p class="service-description">Translating brand ideas into breathtaking visual narratives, interactive asset libraries, and high-converting modern layouts.</p>
+                            <span class="service-metric">Premium Craftsmanship</span>
+                        </div>
+                    </div>
+
+                    <!-- Cyber Code Display Monitor -->
+                    <div class="code-monitor">
+                        <div class="monitor-header">
+                            <span class="monitor-dots"></span>
+                            <span class="monitor-tag">DYNAMICS_REACTOR.log</span>
+                        </div>
+                        <div class="monitor-screen">
+                            <pre><code id="live-typing-code">// Hover over an art discipline card to ignite code engine logic...</code></pre>
+                        </div>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <!-- Step 4: Complete Screen Splash -->
-            <div class="rsvp-step" id="rsvp-success-step">
-              <div class="success-splash">
-                <div class="success-icon-wrapper">✓</div>
-                <h3 class="success-title">Riddhi Siddhi Shubh Labh</h3>
-                <p class="success-message">
-                  Thank you! Your seat has been reserved. Aarav and Ishika await your presence at the majestic palace arches of Udaipur.
-                </p>
-                <p style="font-size:0.75rem; color:var(--color-gold);">A digital invitation packet has been compiled.</p>
-              </div>
+        <!-- Portfolio Section (The Portal) -->
+        <section id="portal" class="portal-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">02 / PORTAL</span>
+                    <h2 class="section-title">Architectural Showcases</h2>
+                    <p class="section-subtitle">Behold some of the digital domains we have sculpted in our development grid.</p>
+                    
+                    <!-- Filters -->
+                    <div class="portfolio-filters">
+                        <button class="filter-btn active custom-cursor-hover" data-filter="all" data-cursor-text="SHOW ALL">All Scapes</button>
+                        <button class="filter-btn custom-cursor-hover" data-filter="web" data-cursor-text="WEBSITES">Creative Web</button>
+                        <button class="filter-btn custom-cursor-hover" data-filter="motion" data-cursor-text="3D WORK">3D / Motion</button>
+                        <button class="filter-btn custom-cursor-hover" data-filter="experimental" data-cursor-text="REPLs">Experimental</button>
+                    </div>
+                </div>
+
+                <div class="portfolio-grid">
+                    <!-- Project 1 -->
+                    <div class="portfolio-card custom-cursor-hover" data-category="web" data-cursor-text="LAUNCH">
+                        <div class="project-media">
+                            <div class="project-overlay"></div>
+                            <div class="mockup-frame">
+                                <div class="mockup-dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                                <div class="mockup-screen screen-1">
+                                    <!-- A simulated scrolling page within card -->
+                                    <div class="simulated-content">
+                                        <div class="sim-hero">NEXUS DEFI</div>
+                                        <div class="sim-grid">
+                                            <div class="sim-box">APY: 18.4%</div>
+                                            <div class="sim-box">LIQ: $12.4M</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Nexus DeFi</h3>
+                            <span class="project-tags">WEB APPLICATION · GLASSMORPHISM</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 2 -->
+                    <div class="portfolio-card custom-cursor-hover" data-category="motion" data-cursor-text="ENTER">
+                        <div class="project-media">
+                            <div class="project-overlay"></div>
+                            <div class="mockup-frame">
+                                <div class="mockup-dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                                <div class="mockup-screen screen-2">
+                                    <div class="simulated-content">
+                                        <div class="sim-hero scroll-rotate">CHRONOS</div>
+                                        <div class="watch-visual"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">Chronos Watch Atelier</h3>
+                            <span class="project-tags">3D INTERACTION · BRANDING</span>
+                        </div>
+                    </div>
+
+                    <!-- Project 3 -->
+                    <div class="portfolio-card custom-cursor-hover" data-category="experimental" data-cursor-text="EXECUTE">
+                        <div class="project-media">
+                            <div class="project-overlay"></div>
+                            <div class="mockup-frame">
+                                <div class="mockup-dots"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+                                <div class="mockup-screen screen-3">
+                                    <div class="simulated-content">
+                                        <div class="particle-cluster"></div>
+                                        <div class="sim-hero font-mono">AURA.sh</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <h3 class="project-title">AURA Interactive Shell</h3>
+                            <span class="project-tags">EXPERIMENTAL · REPL ENGINE</span>
+                        </div>
+                    </div>
+                </div>
             </div>
-          </form>
+        </section>
+
+
+        <!-- Blueprint Section (Process Timeline) -->
+        <section id="blueprint" class="blueprint-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">03 / BLUEPRINT</span>
+                    <h2 class="section-title">The Sculpting Pipeline</h2>
+                    <p class="section-subtitle">How we convert visual ideas into flawless interactive digital architecture.</p>
+                </div>
+
+                <div class="blueprint-layout">
+                    <!-- Vector Morphing Canvas Graphic -->
+                    <div class="blueprint-graphic">
+                        <div class="blueprint-svg-wrapper">
+                            <svg viewBox="0 0 400 400" class="morphing-svg">
+                                <defs>
+                                    <linearGradient id="neonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#6366f1"></stop>
+                                        <stop offset="50%" stop-color="#d946ef"></stop>
+                                        <stop offset="100%" stop-color="#06b6d4"></stop>
+                                    </linearGradient>
+                                </defs>
+                                <!-- Interactive dynamic path that shifts according to step -->
+                                <path id="morphing-path" d="M200,40 C280,40 360,120 360,200 C360,280 280,360 200,360 C120,360 40,280 40,200 C40,120 120,40 200,40 Z" fill="none" stroke="url(#neonGrad)" stroke-width="3" stroke-dasharray="5 5"></path>
+                                <circle cx="200" cy="200" r="120" stroke="rgba(99, 102, 241, 0.15)" stroke-width="1" fill="none"></circle>
+                                <circle id="satellite-node" cx="200" cy="40" r="10" fill="#06b6d4" filter="drop-shadow(0 0 8px #06b6d4)"></circle>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Steps Content -->
+                    <div class="blueprint-timeline">
+                        <div class="timeline-step active custom-cursor-hover" data-step="1" data-cursor-text="STEP 01">
+                            <div class="step-num">01</div>
+                            <div class="step-details">
+                                <h3 class="step-title">Quantum Blueprint</h3>
+                                <p class="step-description">We extract your business essence and sculpt structural wireframes with a heavy focus on user journey flow and digital psychology.</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step custom-cursor-hover" data-step="2" data-cursor-text="STEP 02">
+                            <div class="step-num">02</div>
+                            <div class="step-details">
+                                <h3 class="step-title">Atmospheric Sculpting</h3>
+                                <p class="step-description">We establish the core styling system, tailoring harmonious premium colors, typography headers, and unique micro-interaction protocols.</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step custom-cursor-hover" data-step="3" data-cursor-text="STEP 03">
+                            <div class="step-num">03</div>
+                            <div class="step-details">
+                                <h3 class="step-title">Neural Coding</h3>
+                                <p class="step-description">We transform custom visuals into highly optimized HTML5 canvas structures, smooth parallax scripts, and complex custom physics variables.</p>
+                            </div>
+                        </div>
+
+                        <div class="timeline-step custom-cursor-hover" data-step="4" data-cursor-text="STEP 04">
+                            <div class="step-num">04</div>
+                            <div class="step-details">
+                                <h3 class="step-title">System Ignition</h3>
+                                <p class="step-description">Extensive performance stress tests, accessibility optimization, precise search engine indexing injection, and full main-net deployment.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats & Telemetry Section -->
+        <section id="telemetry" class="telemetry-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <span class="section-tag">04 / TELEMETRY</span>
+                    <h2 class="section-title">Core Performance Metrics</h2>
+                    <p class="section-subtitle">Real numbers defining the impact of custom animated layouts.</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card custom-cursor-hover" data-cursor-text="ANALYSIS">
+                        <div class="stat-num" data-target="99">0</div>
+                        <div class="stat-plus">%</div>
+                        <div class="stat-label">Google Lighthouse Core Performance Score</div>
+                    </div>
+
+                    <div class="stat-card custom-cursor-hover" data-cursor-text="ENGAGEMENT">
+                        <div class="stat-num" data-target="2.8">0</div>
+                        <div class="stat-plus">x</div>
+                        <div class="stat-label">Increase in Average Session Duration</div>
+                    </div>
+
+                    <div class="stat-card custom-cursor-hover" data-cursor-text="LOAD TIME">
+                        <div class="stat-num" data-target="0.4">0</div>
+                        <div class="stat-plus">s</div>
+                        <div class="stat-label">Average Interactive Render Latency</div>
+                    </div>
+                </div>
+                
+                <!-- Floating Orbiting Client Review Sphere -->
+                <div class="testimonial-dome">
+                    <div class="dome-glow"></div>
+                    <div class="testimonial-slide active">
+                        <p class="client-quote">"Aetherium completely reconstructed our web presence. The sandbox feature alone allowed our partners to see our flexibility before we ever built the system. Truly breathtaking craftsmanship!"</p>
+                        <div class="client-meta">
+                            <div class="client-avatar">E</div>
+                            <div>
+                                <h4 class="client-name">Evelyn Vance</h4>
+                                <span class="client-role">Founder, Nexus Defi</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="contact-section">
+            <div class="container">
+                <div class="contact-layout">
+                    
+                    <div class="contact-info">
+                        <span class="section-tag">05 / TELEPATHY</span>
+                        <h2 class="section-title">Establish <br>Web Link</h2>
+                        <p class="contact-description">Ready to sculpt your next digital dimension? Send us a connection signal and we will configure your custom virtual blueprint.</p>
+                        
+                        <div class="contact-methods">
+                            <div class="method-card">
+                                <span class="method-title">COORDINATE</span>
+                                <span class="method-val">transmissions@aetherium.io</span>
+                            </div>
+                            <div class="method-card">
+                                <span class="method-title">TELEPHONE WAVE</span>
+                                <span class="method-val">+1 (888) 505-AETH</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Holographic Terminal Form -->
+                    <div class="contact-form-wrapper">
+                        <div class="form-header">
+                            <span class="terminal-indicator"></span>
+                            <span>TRANSMISSION_CONDUIT</span>
+                        </div>
+                        
+                        <form id="connection-form" class="connection-form">
+                            <div class="input-group">
+                                <input type="text" id="user-name" required placeholder=" " class="form-input">
+                                <label for="user-name" class="form-label">IDENTITY / NAME</label>
+                                <span class="input-border"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <input type="email" id="user-email" required placeholder=" " class="form-input">
+                                <label for="user-email" class="form-label">SIGNAL FREQUENCY (EMAIL)</label>
+                                <span class="input-border"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <select id="user-objective" class="form-input custom-select">
+                                    <option value="" disabled selected hidden></option>
+                                    <option value="motion-web">3D / High-Motion Website</option>
+                                    <option value="defi-web">DeFi or FinTech Platform</option>
+                                    <option value="experimental">Experimental Concept / Visual Art</option>
+                                    <option value="brand">Digital Identity Architecture</option>
+                                </select>
+                                <label for="user-objective" class="form-label">MISSION OBJECTIVE</label>
+                                <span class="input-border"></span>
+                            </div>
+
+                            <div class="input-group">
+                                <textarea id="user-details" rows="4" required placeholder=" " class="form-input"></textarea>
+                                <label for="user-details" class="form-label">MISSION PARAMETERS & CONTEXT</label>
+                                <span class="input-border"></span>
+                            </div>
+
+                            <button type="submit" class="submit-btn custom-cursor-hover" data-cursor-text="FIRE SIGNAL" id="submit-signal-btn">
+                                <span>Ignite Connection</span>
+                                <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="spark-icon"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                            </button>
+                        </form>
+                        
+                        <!-- Hidden Success Hologram -->
+                        <div id="form-success" class="form-success-hologram">
+                            <div class="success-radial"></div>
+                            <svg viewBox="0 0 24 24" width="64" height="64" stroke="#06b6d4" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round" class="success-icon"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+                            <h3 class="success-title">Transmission Cast!</h3>
+                            <p class="success-desc">We have intercepts on your frequency. Our lead dimensional sculptor will contact you within 0.05 solar days.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="aether-footer">
+        <div class="container footer-content">
+            <div class="footer-left">
+                <a href="#" class="nav-logo">
+                    <span class="logo-symbol">&lt;A&gt;</span>
+                    <span class="logo-text">AETHERIUM</span>
+                </a>
+                <p class="footer-desc">Sculpting high-performance animated spaces that do not conform to standard layout codes.</p>
+            </div>
+            <div class="footer-right">
+                <div class="footer-links-group">
+                    <h5 class="group-title">DIMENSIONS</h5>
+                    <a href="#services" class="footer-link-item">Disciplines</a>
+                    <a href="#portal" class="footer-link-item">The Portal</a>
+                    <a href="#blueprint" class="footer-link-item">Pipeline</a>
+                </div>
+                <div class="footer-links-group">
+                    <h5 class="group-title">CREDENTIALS</h5>
+                    <a href="#telemetry" class="footer-link-item">Telemetry</a>
+                    <a href="#contact" class="footer-link-item">Signal Form</a>
+                </div>
+            </div>
         </div>
-      </div>
-    </section>
-
-    <!-- 7. GUESTBOOK WISHES WALL -->
-    <section id="blessings">
-      <div class="section-container">
-        <div class="section-header">
-          <span class="section-pretitle">Shower Blessings</span>
-          <h2 class="section-title">Aashirwad</h2>
-          <div class="divider">
-            <div class="divider-line"></div>
-            <svg class="divider-icon" viewBox="0 0 24 24">
-              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/>
-            </svg>
-            <div class="divider-line"></div>
-          </div>
-        </div>
-
-        <div class="wishes-layout">
-          <!-- Form Pane -->
-          <div class="wishes-form-pane">
-            <h3 class="rsvp-step-title" style="margin-bottom:20px; font-size:1.2rem;">Leave a Greeting</h3>
-            <form id="wishing-form">
-              <div class="form-group">
-                <label for="wish-sender-name" class="form-label">Your Name</label>
-                <input type="text" id="wish-sender-name" class="form-input" placeholder="e.g. Vikramaditya Rathore" required>
-              </div>
-              <div class="form-group">
-                <label for="wish-relation-type" class="form-label">Relation (e.g. Cousin, Friend)</label>
-                <input type="text" id="wish-relation-type" class="form-input" placeholder="e.g. College Friend">
-              </div>
-              
-              <div class="form-group">
-                <span class="form-label">Select Card Theme</span>
-                <div class="card-designer-options">
-                  <div class="design-swatch swatch-crimson active" data-theme="theme-crimson" title="Royal Crimson"></div>
-                  <div class="design-swatch swatch-emerald" data-theme="theme-emerald" title="Auspicious Emerald"></div>
-                  <div class="design-swatch swatch-gold" data-theme="theme-gold" title="Splendid Gold"></div>
-                  <div class="design-swatch swatch-royal" data-theme="theme-royal" title="Gilded Navy"></div>
-                </div>
-              </div>
-
-              <div class="form-group">
-                <label for="wish-text" class="form-label">Your Blessings / Message</label>
-                <textarea id="wish-text" rows="4" class="form-input" placeholder="May your bond be as absolute as mountain arches..." required style="resize:none;"></textarea>
-              </div>
-
-              <button type="submit" class="btn-primary" style="width:100%;">Pin Blessing to Wall</button>
-            </form>
-          </div>
-
-          <!-- Wishes Grid Wall -->
-          <div class="wishes-wall-pane">
-            <h3 class="rsvp-step-title" style="margin-bottom:20px; font-size:1.2rem; text-align:left; border-bottom:1px solid var(--glass-border); padding-bottom:10px;">The Digital Wishing Wall</h3>
-            <div class="wishes-grid" id="wishes-grid-wall">
-              <!-- Cards appended dynamically by JS -->
+        <div class="footer-bottom">
+            <div class="container footer-bottom-inner">
+                <span>&copy; 2026 Aetherium Studio. All systems operational.</span>
+                <span class="matrix-status">GRID_STATUS: STABLE</span>
             </div>
-          </div>
         </div>
-      </div>
-    </section>
+    </footer>
 
-    <!-- 8. SECRET COUPLE DASHBOARD SECTION (AUTHENTICATED ONLY) -->
-    <section id="dashboard">
-      <div class="section-container" style="max-width:1200px;">
-        <div class="section-header">
-          <span class="section-pretitle">Couple Portal</span>
-          <h2 class="section-title">Shaadi Dashboard</h2>
-          <div class="divider">
-            <div class="divider-line"></div>
-            <svg class="divider-icon" viewBox="0 0 24 24">
-              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/>
-            </svg>
-            <div class="divider-line"></div>
-          </div>
-        </div>
+    <!-- Consolidated Premium Script Interactions -->
+    <script>
+/* ==========================================================================
+   AETHERIUM STUDIO - SYSTEM LOGIC
+   ========================================================================== */
 
-        <!-- Key Summary Stats Card Boxes -->
-        <div class="dash-grid">
-          <div class="dash-card">
-            <span class="dash-stat" id="dash-stat-total">0</span>
-            <span class="dash-label">Total RSVPs</span>
-          </div>
-          <div class="dash-card">
-            <span class="dash-stat" id="dash-stat-wedding">0</span>
-            <span class="dash-label">Shaadi Guests</span>
-          </div>
-          <div class="dash-card">
-            <span class="dash-stat" id="dash-stat-sangeet">0</span>
-            <span class="dash-label">Sangeet Guests</span>
-          </div>
-          <div class="dash-card">
-            <span class="dash-stat" id="dash-stat-veg">0</span>
-            <span class="dash-label">Vegetarians</span>
-          </div>
-        </div>
+document.addEventListener('DOMContentLoaded', () => {
 
-        <div class="dash-content-area">
-          <!-- Left Panel: Guest list tracker -->
-          <div class="dash-panel">
-            <h3 class="dash-panel-title">RSVP Submissions Queue</h3>
-            <div class="dash-table-wrapper">
-              <table class="dash-table">
-                <thead>
-                  <tr>
-                    <th>Guest Name</th>
-                    <th>Ceremonies Attending</th>
-                    <th>Feasting Choice</th>
-                    <th>Greetings</th>
-                  </tr>
-                </thead>
-                <tbody id="dash-guest-table-body">
-                  <!-- Appended by JS -->
-                </tbody>
-              </table>
-            </div>
-          </div>
+    // ==========================================================================
+    // 1. NEBULA PARTICLE INTERACTIVE BACKGROUND
+    // ==========================================================================
+    const canvas = document.getElementById('nebula-canvas');
+    const ctx = canvas.getContext('2d');
 
-          <!-- Right Panel: Sangeet playlist & dietary breakdown -->
-          <div style="display:flex; flex-direction:column; gap:25px;">
-            <div class="dash-panel">
-              <h3 class="dash-panel-title">Sangeet DJ Playlist Queue</h3>
-              <div class="song-queue" id="dash-song-queue">
-                <!-- Appended by JS -->
-              </div>
-            </div>
+    let particles = [];
+    const maxParticles = 65;
+    let width = window.innerWidth;
+    let height = window.innerHeight;
 
-            <!-- Dietary chart analysis -->
-            <div class="dash-panel">
-              <h3 class="dash-panel-title">Feast Summary Chart</h3>
-              
-              <div style="margin-bottom:15px;">
-                <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:5px;">
-                  <span>Pure Vegetarian</span>
-                  <span id="dash-veg-val">0 (0%)</span>
-                </div>
-                <div style="background:rgba(255,255,255,0.05); height:8px; border-radius:4px; overflow:hidden;">
-                  <div id="dash-veg-bar" style="background:#50C878; width:0%; height:100%; transition:width 0.5s;"></div>
-                </div>
-              </div>
+    let pointer = { x: -1000, y: -1000, active: false };
 
-              <div style="margin-bottom:15px;">
-                <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:5px;">
-                  <span>Non-Vegetarian</span>
-                  <span id="dash-nonveg-val">0 (0%)</span>
-                </div>
-                <div style="background:rgba(255,255,255,0.05); height:8px; border-radius:4px; overflow:hidden;">
-                  <div id="dash-nonveg-bar" style="background:#EB5757; width:0%; height:100%; transition:width 0.5s;"></div>
-                </div>
-              </div>
+    // High DPI Canvas Scaling
+    function resizeCanvas() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        const dpr = window.devicePixelRatio || 1;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        canvas.style.width = width + 'px';
+        canvas.style.height = height + 'px';
+        ctx.scale(dpr, dpr);
+    }
 
-              <div style="margin-bottom:15px;">
-                <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:5px;">
-                  <span>Jain Food</span>
-                  <span id="dash-jain-val">0 (0%)</span>
-                </div>
-                <div style="background:rgba(255,255,255,0.05); height:8px; border-radius:4px; overflow:hidden;">
-                  <div id="dash-jain-bar" style="background:#F2C94C; width:0%; height:100%; transition:width 0.5s;"></div>
-                </div>
-              </div>
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
 
-              <div>
-                <div style="display:flex; justify-content:space-between; font-size:0.75rem; margin-bottom:5px;">
-                  <span>Vegan</span>
-                  <span id="dash-vegan-val">0 (0%)</span>
-                </div>
-                <div style="background:rgba(255,255,255,0.05); height:8px; border-radius:4px; overflow:hidden;">
-                  <div id="dash-vegan-bar" style="background:#2D9CDB; width:0%; height:100%; transition:width 0.5s;"></div>
-                </div>
-              </div>
+    class Particle {
+        constructor() {
+            this.reset();
+        }
 
-            </div>
-          </div>
-        </div>
+        reset() {
+            this.x = Math.random() * width;
+            this.y = Math.random() * height;
+            this.size = Math.random() * 2 + 1;
+            this.speedX = (Math.random() - 0.5) * 0.4;
+            this.speedY = (Math.random() - 0.5) * 0.4;
+            this.alpha = Math.random() * 0.5 + 0.1;
+            this.color = Math.random() > 0.5 ? '#06b6d4' : '#6366f1';
+        }
 
-      </div>
-    </section>
+        update() {
+            this.x += this.speedX;
+            this.y += this.speedY;
 
-    <!-- SECRET ADMIN LOGIN MODAL -->
-    <div class="admin-modal" id="admin-modal">
-      <div class="admin-modal-card">
-        <h3 class="rsvp-step-title">Gate of Mandalas</h3>
-        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:25px;">Enter the sacred access key to view RSVP analytics.</p>
-        <form id="admin-login-form">
-          <div class="form-group">
-            <input type="password" id="admin-pass" class="form-input" style="text-align:center;" placeholder="Enter mantra (Hint: 1212)" required>
-          </div>
-          <div style="display:flex; gap:12px;">
-            <button type="button" class="btn-secondary" style="flex:1;" id="close-admin-btn">Retreat</button>
-            <button type="submit" class="btn-primary" style="flex:1;">Enter</button>
-          </div>
-        </form>
-      </div>
-    </div>
+            // Loop screen borders
+            if (this.x < 0 || this.x > width) this.speedX *= -1;
+            if (this.y < 0 || this.y > height) this.speedY *= -1;
 
-  </main>
+            // Pointer attraction / repulsion physics
+            if (pointer.active) {
+                const dx = pointer.x - this.x;
+                const dy = pointer.y - this.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
 
-  <!-- --- FOOTER --- -->
-  <footer>
-    <svg class="footer-mandala" viewBox="0 0 100 100">
-      <circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-width="1.5" />
-      <path d="M 50 5 L 50 95 M 5 50 L 95 50" stroke="currentColor" stroke-width="1" />
-      <circle cx="50" cy="50" r="15" />
-    </svg>
-    <div class="footer-text">We await your blessings & presence.</div>
-    <div class="footer-hashtag">#AaravIshikaVivah</div>
-    
-    <div class="footer-bottom">
-      &copy; 2026 Aarav & Ishika. Handcrafted with traditional love.<br>
-      <span style="font-size:0.65rem; opacity:0.6; display:inline-block; margin-top:8px;">
-        Double-click logo or footer mandala to unlock Couple Portal. Code: <strong>1212</strong>
-      </span>
-    </div>
-  </footer>
+                if (distance < 180) {
+                    const force = (180 - distance) / 180;
+                    this.x -= (dx / distance) * force * 1.2;
+                    this.y -= (dy / distance) * force * 1.2;
+                }
+            }
+        }
 
-  <!-- --- JAVASCRIPT LOGIC --- -->
-  <script src="script.js"></script>
+        draw() {
+            ctx.save();
+            ctx.globalAlpha = this.alpha;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = this.color;
+            ctx.fill();
+            ctx.restore();
+        }
+    }
+
+    // Populate particles
+    for (let i = 0; i < maxParticles; i++) {
+        particles.push(new Particle());
+    }
+
+    // Track connections between particles
+    function drawConnections() {
+        for (let i = 0; i < particles.length; i++) {
+            for (let j = i + 1; j < particles.length; j++) {
+                const dx = particles[i].x - particles[j].x;
+                const dy = particles[i].y - particles[j].y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+
+                if (dist < 130) {
+                    ctx.beginPath();
+                    ctx.moveTo(particles[i].x, particles[i].y);
+                    ctx.lineTo(particles[j].x, particles[j].y);
+                    ctx.strokeStyle = `rgba(99, 102, 241, ${(130 - dist) * 0.0015})`;
+                    ctx.lineWidth = 0.5;
+                    ctx.stroke();
+                }
+            }
+        }
+    }
+
+    // Live telemetry feedback system for click sparks
+    let sparks = [];
+    class Spark {
+        constructor(x, y) {
+            this.x = x;
+            this.y = y;
+            this.size = Math.random() * 3 + 2;
+            const angle = Math.random() * Math.PI * 2;
+            const speed = Math.random() * 5 + 3;
+            this.vx = Math.cos(angle) * speed;
+            this.vy = Math.sin(angle) * speed;
+            this.life = 1;
+            this.decay = Math.random() * 0.03 + 0.015;
+            this.color = Math.random() > 0.5 ? '#d946ef' : '#06b6d4';
+        }
+        update() {
+            this.x += this.vx;
+            this.y += this.vy;
+            this.vx *= 0.98;
+            this.vy *= 0.98;
+            this.life -= this.decay;
+        }
+        draw() {
+            ctx.save();
+            ctx.globalAlpha = this.life;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.shadowBlur = 10;
+            ctx.shadowColor = this.color;
+            ctx.fill();
+            ctx.restore();
+        }
+    }
+
+    function triggerSparkBurst(x, y) {
+        for (let i = 0; i < 40; i++) {
+            sparks.push(new Spark(x, y));
+        }
+    }
+
+    // Engine loop
+    function animate() {
+        ctx.clearRect(0, 0, width, height);
+
+        particles.forEach(p => {
+            p.update();
+            p.draw();
+        });
+
+        drawConnections();
+
+        sparks.forEach((s, idx) => {
+            s.update();
+            s.draw();
+            if (s.life <= 0) sparks.splice(idx, 1);
+        });
+
+        requestAnimationFrame(animate);
+    }
+    animate();
+
+
+    // ==========================================================================
+    // 2. AETHER TRAILING CUSTOM CURSOR
+    // ==========================================================================
+    const cursorRing = document.getElementById('aether-cursor');
+    const cursorDot = document.getElementById('aether-cursor-dot');
+
+    let ringX = 0, ringY = 0;
+    let dotX = 0, dotY = 0;
+    let targetX = -1000, targetY = -1000;
+
+    // Hide native cursor if supported and fine pointer is active
+    const isTouchDevice = window.matchMedia('(pointer: coarse)').matches;
+
+    if (!isTouchDevice) {
+        window.addEventListener('mousemove', e => {
+            targetX = e.clientX;
+            targetY = e.clientY;
+
+            pointer.x = e.clientX;
+            pointer.y = e.clientY;
+            pointer.active = true;
+        });
+
+        window.addEventListener('mouseleave', () => {
+            pointer.active = false;
+            targetX = -1000;
+            targetY = -1000;
+        });
+
+        window.addEventListener('mousedown', (e) => {
+            triggerSparkBurst(e.clientX, e.clientY);
+            cursorRing.style.transform = `translate(-50%, -50%) scale(0.7)`;
+            setTimeout(() => {
+                cursorRing.style.transform = `translate(-50%, -50%) scale(1)`;
+            }, 150);
+        });
+
+        // Easing interpolation loops
+        function renderCursor() {
+            // Ring Lag
+            ringX += (targetX - ringX) * 0.12;
+            ringY += (targetY - ringY) * 0.12;
+
+            // Dot Quick Lag
+            dotX += (targetX - dotX) * 0.35;
+            dotY += (targetY - dotY) * 0.35;
+
+            cursorRing.style.left = ringX + 'px';
+            cursorRing.style.top = ringY + 'px';
+
+            cursorDot.style.left = dotX + 'px';
+            cursorDot.style.top = dotY + 'px';
+
+            requestAnimationFrame(renderCursor);
+        }
+        renderCursor();
+
+        // Bind interactive triggers
+        const setupCursorListeners = () => {
+            document.querySelectorAll('.custom-cursor-hover').forEach(element => {
+                element.addEventListener('mouseenter', () => {
+                    cursorRing.classList.add('hovering');
+                    const labelText = element.getAttribute('data-cursor-text') || 'DISCOVER';
+                    cursorRing.textContent = labelText;
+                });
+
+                element.addEventListener('mouseleave', () => {
+                    cursorRing.classList.remove('hovering');
+                    cursorRing.textContent = '';
+                });
+            });
+        };
+        setupCursorListeners();
+
+        // Re-setup if content expands dynamically
+        window.addEventListener('contentUpdated', setupCursorListeners);
+    }
+
+
+    // ==========================================================================
+    // 3. 3D MOUSE COORDINATE TILT CONTEXTS
+    // ==========================================================================
+    const tilterElements = document.querySelectorAll('.hologram-frame, .service-card, .stat-card, .portfolio-card');
+
+    if (!isTouchDevice) {
+        tilterElements.forEach(element => {
+            element.addEventListener('mousemove', e => {
+                const rect = element.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+
+                const midX = rect.width / 2;
+                const midY = rect.height / 2;
+
+                // Tilt rotation range (-12deg to +12deg)
+                const rotX = -((y - midY) / midY) * 12;
+                const rotY = ((x - midX) / midX) * 12;
+
+                element.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg) translateZ(10px)`;
+
+                // Update CSS variables for radial mouse-glow
+                element.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
+                element.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+            });
+
+            element.addEventListener('mouseleave', () => {
+                element.style.transform = 'rotateX(0deg) rotateY(0deg) translateZ(0)';
+            });
+        });
+    }
+
+
+    // ==========================================================================
+    // 4. DYNAMIC SYNTAX LIVE-TYPING CONTROLLER (Services)
+    // ==========================================================================
+    const servicesTextBlocks = {
+        motion: `// Dynamic Particle & Graphic Math
+class AetherMotion {
+  constructor() {
+    this.gravity = 9.81;
+    this.framerate = "60FPS";
+  }
+  
+  igniteFlow(coords) {
+    const energy = Math.sin(coords.x) * 45;
+    return {
+      vector3d: coords.z || 1,
+      renderedShadow: "rgba(217, 70, 239, 0.45)",
+      atmosphere: "Glassmorphism_Cosmos"
+    };
+  }
+}`,
+        frontend: `// Futuristic Front-End Grid Styling
+#intelligent-dimension {
+  display: grid;
+  grid-template-columns: var(--bento-structure);
+  gap: 1.5rem;
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: var(--glow-cyan-nebula);
+  animation: floatOrb 5s cubic-bezier(0.16, 1, 0.3, 1);
+}`,
+        branding: `// Digital Identity Brand Logic
+const brandMatrix = {
+  name: "Aetherium Studio",
+  atmosphere: "Cyberpunk Premium Luxury",
+  harmoniousPalette: ["obsidian", "indigo", "violet", "emerald"],
+  impactFactor: 100,
+  compileState: "SUCCESSFUL"
+};
+
+console.log("Infusing " + brandMatrix.atmosphere + " into visual grid...");`
+    };
+
+    const codeMonitorText = document.getElementById('live-typing-code');
+    const serviceCards = document.querySelectorAll('[data-service]');
+    let currentTyperTimer = null;
+
+    function typeCodeBlock(text) {
+        if (currentTyperTimer) clearInterval(currentTyperTimer);
+        codeMonitorText.textContent = '';
+
+        let index = 0;
+        currentTyperTimer = setInterval(() => {
+            if (index < text.length) {
+                codeMonitorText.textContent += text.charAt(index);
+                index++;
+                // Auto scroll code screen to bottom
+                codeMonitorText.parentElement.scrollTop = codeMonitorText.parentElement.scrollHeight;
+            } else {
+                clearInterval(currentTyperTimer);
+            }
+        }, 8); // Fast, satisfying coding style speed
+    }
+
+    serviceCards.forEach(card => {
+        card.addEventListener('mouseenter', () => {
+            const serviceKey = card.getAttribute('data-service');
+            if (servicesTextBlocks[serviceKey]) {
+                typeCodeBlock(servicesTextBlocks[serviceKey]);
+            }
+        });
+    });
+
+
+    // ==========================================================================
+    // 6. PROCESS PIPELINE BLUEPRINT MORPH ENGINE
+    // ==========================================================================
+    const timelineSteps = document.querySelectorAll('.timeline-step');
+    const morphingPath = document.getElementById('morphing-path');
+    const satelliteNode = document.getElementById('satellite-node');
+
+    // Custom geometry coordinates for morph paths matching timeline index
+    const morphPaths = [
+        "M200,40 C280,40 360,120 360,200 C360,280 280,360 200,360 C120,360 40,280 40,200 C40,120 120,40 200,40 Z", // Oval Circle
+        "M200,40 C320,40 360,80 360,200 C360,320 320,360 200,360 C80,360 40,320 40,200 C40,80 80,40 200,40 Z",  // Square aspect
+        "M200,40 C280,70 360,120 360,200 C360,280 280,330 200,360 C120,330 40,280 40,200 C40,120 120,70 200,40 Z",  // Oval Hexagon
+        "M200,40 C340,40 360,150 360,200 C360,250 340,360 200,360 C60,360 40,250 40,200 C40,150 60,40 200,40 Z"   // Capsule Shield
+    ];
+
+    // Coordinates for the glowing satellite nodes at each stage
+    const nodeCoords = [
+        { cx: 200, cy: 40 },
+        { cx: 360, cy: 200 },
+        { cx: 200, cy: 360 },
+        { cx: 40, cy: 200 }
+    ];
+
+    timelineSteps.forEach(step => {
+        step.addEventListener('click', () => {
+            const stepNum = parseInt(step.getAttribute('data-step'));
+
+            // Toggle steps active
+            timelineSteps.forEach(s => s.classList.remove('active'));
+            step.classList.add('active');
+
+            // Morph SVG Path shape
+            if (morphPaths[stepNum - 1]) {
+                morphingPath.setAttribute('d', morphPaths[stepNum - 1]);
+            }
+
+            // Move Satellite Node
+            if (nodeCoords[stepNum - 1]) {
+                satelliteNode.setAttribute('cx', nodeCoords[stepNum - 1].cx);
+                satelliteNode.setAttribute('cy', nodeCoords[stepNum - 1].cy);
+            }
+        });
+    });
+
+
+    // ==========================================================================
+    // 7. PORTFOLIO FILTERS AND RENDERER
+    // ==========================================================================
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            const filterVal = btn.getAttribute('data-filter');
+
+            filterButtons.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+
+            portfolioCards.forEach(card => {
+                const category = card.getAttribute('data-category');
+
+                if (filterVal === 'all' || category === filterVal) {
+                    card.style.display = 'flex';
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0) scale(1)';
+                    }, 50);
+                } else {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(15px) scale(0.95)';
+                    setTimeout(() => {
+                        card.style.display = 'none';
+                    }, 300);
+                }
+            });
+        });
+    });
+
+
+    // ==========================================================================
+    // 8. SCROLL INTERSECTION REVEALS & METRICS COUNTERS
+    // ==========================================================================
+    const animatedElements = document.querySelectorAll('.reveal-item, .service-card, .timeline-step, .portfolio-card, .stat-card');
+
+    // Set standard properties on load
+    animatedElements.forEach(elem => {
+        elem.style.opacity = '0';
+        elem.style.transform = 'translateY(30px)';
+        elem.style.transition = 'opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1)';
+    });
+
+    const scrollObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
+
+                // Specific action for Metrics counts
+                if (entry.target.classList.contains('stat-card')) {
+                    const numberEl = entry.target.querySelector('.stat-num');
+                    if (numberEl && !numberEl.classList.contains('counted')) {
+                        animateCount(numberEl);
+                    }
+                }
+            }
+        });
+    }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+    animatedElements.forEach(elem => {
+        scrollObserver.observe(elem);
+    });
+
+    function animateCount(el) {
+        el.classList.add('counted');
+        const targetVal = parseFloat(el.getAttribute('data-target'));
+        const duration = 2000; // 2 seconds
+        const startTime = performance.now();
+
+        const isDecimal = targetVal % 1 !== 0;
+
+        function update(currentTime) {
+            const elapsedTime = currentTime - startTime;
+            const progress = Math.min(elapsedTime / duration, 1);
+
+            // Easing function (outQuad)
+            const easeProgress = progress * (2 - progress);
+            const currentVal = easeProgress * targetVal;
+
+            if (isDecimal) {
+                el.textContent = currentVal.toFixed(1);
+            } else {
+                el.textContent = Math.floor(currentVal);
+            }
+
+            if (progress < 1) {
+                requestAnimationFrame(update);
+            } else {
+                el.textContent = targetVal; // Snap precisely
+            }
+        }
+
+        requestAnimationFrame(update);
+    }
+
+
+    // ==========================================================================
+    // 9. MOBILE MENU DRAWER CONTROLLER
+    // ==========================================================================
+    const mobileToggle = document.querySelector('.mobile-toggle');
+    const mobileDrawer = document.querySelector('.mobile-drawer');
+    const mobileLinks = document.querySelectorAll('.mobile-link, .mobile-cta-btn');
+
+    function toggleMenu() {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        mobileToggle.classList.toggle('open');
+
+        // Animating hamburger bars
+        const bars = mobileToggle.querySelectorAll('.bar');
+        if (isOpen) {
+            bars[0].style.transform = 'translateY(8px) rotate(45deg)';
+            bars[1].style.opacity = '0';
+            bars[2].style.transform = 'translateY(-8px) rotate(-45deg)';
+        } else {
+            bars[0].style.transform = 'none';
+            bars[1].style.opacity = '1';
+            bars[2].style.transform = 'none';
+        }
+    }
+
+    mobileToggle.addEventListener('click', toggleMenu);
+
+    mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+            if (mobileDrawer.classList.contains('open')) {
+                toggleMenu();
+            }
+        });
+    });
+
+
+    // ==========================================================================
+    // 10. TRANSMISSION PORTAL SUBMISSION & SPARK ACTION
+    // ==========================================================================
+    const formConduit = document.getElementById('connection-form');
+    const successHologram = document.getElementById('form-success');
+
+    formConduit.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        // Extract form values
+        const name = document.getElementById('user-name').value;
+        const email = document.getElementById('user-email').value;
+        const objectiveElement = document.getElementById('user-objective');
+        const objective = objectiveElement.value ? objectiveElement.options[objectiveElement.selectedIndex].text : "Not Specified";
+        const details = document.getElementById('user-details').value;
+
+        // Construct beautifully formatted WhatsApp message
+        const message = `*AETHERIUM STUDIO - CONNECTION SIGNAL*\n\n` +
+                        `👤 *Identity/Name:* ${name}\n` +
+                        `📧 *Signal Frequency (Email):* ${email}\n` +
+                        `🎯 *Mission Objective:* ${objective}\n` +
+                        `📝 *Mission Parameters & Context:* ${details}`;
+
+        const whatsappUrl = "https://wa.link/yf91jz";
+
+        // Trigger large screen center particle burst explosion
+        const submitBtnRect = document.getElementById('submit-signal-btn').getBoundingClientRect();
+        triggerSparkBurst(submitBtnRect.left + submitBtnRect.width / 2, submitBtnRect.top + submitBtnRect.height / 2);
+
+        // Hide form inputs layout
+        formConduit.style.opacity = '0';
+        formConduit.style.pointerEvents = 'none';
+
+        // Reveal futuristic Success message hologram
+        setTimeout(() => {
+            successHologram.classList.add('triggered');
+        }, 300);
+
+        // Redirect to WhatsApp in a new tab after a brief immersive delay
+        setTimeout(() => {
+            window.open(whatsappUrl, '_blank');
+        }, 1200);
+    });
+
+});
+    </script>
 </body>
 </html>
